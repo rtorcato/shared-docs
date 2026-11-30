@@ -115,7 +115,7 @@ export const FAMILY: FamilyMember[] = [
 		tagline: 'Docker-based security sweep with a ranked Markdown report.',
 		href: 'https://github.com/rtorcato/pentest',
 		dest: 'GitHub',
-		accent: '#f87171',
+		accent: '#22d3ee',
 	},
 	{
 		name: 'video-ai',
@@ -131,6 +131,6 @@ export const FAMILY: FamilyMember[] = [
 			'Agent skills for design: web and UI design, motion, and image generation (ComfyUI, Draw Things).',
 		href: 'https://github.com/rtorcato/design-ai',
 		dest: 'GitHub',
-		accent: '#22d3ee',
+		accent: '#e4e4e7',
 	},
 ]

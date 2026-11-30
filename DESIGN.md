@@ -195,7 +195,7 @@ site's. It may be brightened for the dark card.
 | repo-ai | `bot` | `#f472b6` | `#db2777` |
 | brand-kit | `palette` | `#a3e635` | `#4d7c0f` |
 | shared-docs | `book-open` | `#fb7185` | `#e11d48` |
-| design-ai | `pen-tool` | `#22d3ee` | `#0e7490` |
+| design-ai | `pen-tool` | `#e4e4e7` | `#3f3f46` |
 
 - api-common moves from braces to `plug` so js-common can have `{ }`.
 - supabase-common's `zap` is lucide's line bolt. Don't swap it for Supabase's
