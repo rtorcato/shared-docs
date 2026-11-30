@@ -195,6 +195,7 @@ site's. It may be brightened for the dark card.
 | repo-ai | `bot` | `#f472b6` | `#db2777` |
 | brand-kit | `palette` | `#a3e635` | `#4d7c0f` |
 | shared-docs | `book-open` | `#fb7185` | `#e11d48` |
+| design-ai | `pen-tool` | `#e4e4e7` | `#3f3f46` |
 
 - api-common moves from braces to `plug` so js-common can have `{ }`.
 - supabase-common's `zap` is lucide's line bolt. Don't swap it for Supabase's
@@ -203,6 +204,9 @@ site's. It may be brightened for the dark card.
 - `src/family.ts` has the wrong hue for two sites today. react-common is
   indigo `#818cf8` there but its site is teal, and repo-tooling is cyan
   `#22d3ee` but its site is green. Change them to `#2dd4bf` and `#34d399`.
+- design-ai's `src/family.ts` accent is `#d4d4d8`, a step darker than its
+  site's `#e4e4e7`, on purpose: light-mode sibling cards mix the accent 55% with
+  black for the title, and `#e4e4e7` only reaches 4.1:1 there (`#d4d4d8`: 4.6:1).
 
 ### Files in each site
 
