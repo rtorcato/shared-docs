@@ -204,6 +204,9 @@ site's. It may be brightened for the dark card.
 - `src/family.ts` has the wrong hue for two sites today. react-common is
   indigo `#818cf8` there but its site is teal, and repo-tooling is cyan
   `#22d3ee` but its site is green. Change them to `#2dd4bf` and `#34d399`.
+- design-ai's `src/family.ts` accent is `#d4d4d8`, a step darker than its
+  site's `#e4e4e7`, on purpose: light-mode sibling cards mix the accent 55% with
+  black for the title, and `#e4e4e7` only reaches 4.1:1 there (`#d4d4d8`: 4.6:1).
 
 ### Files in each site
 
