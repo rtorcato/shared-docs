@@ -125,4 +125,12 @@ export const FAMILY: FamilyMember[] = [
 		dest: 'GitHub',
 		accent: '#818cf8',
 	},
+	{
+		name: 'design-ai',
+		tagline:
+			'Agent skills for design: web and UI design, motion, and image generation (ComfyUI, Draw Things).',
+		href: 'https://github.com/rtorcato/design-ai',
+		dest: 'GitHub',
+		accent: '#22d3ee',
+	},
 ]
