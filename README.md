@@ -163,6 +163,26 @@ This repo's components consume `--ifm-*`/`--jt-*` colour tokens; `repo-tooling`'
 `tooling/docusaurus/` owns the theme that defines them. See "Boundary with
 repo-tooling" in `CLAUDE.md` before adding CSS.
 
+### Sidebar section headers
+
+`theme.css` ships an opt-in section style. Set the `jt-sidebar-section` class on a
+top-level category in `sidebars.ts`; it becomes a non-collapsible small-caps label
+with a hairline divider above it (none on the first section) and flat child links.
+It works in both themes and in the mobile drawer. Nothing changes until a site adds
+the class.
+
+```ts
+const sidebars: SidebarsConfig = {
+  docs: [
+    { type: 'category', label: 'Guides', className: 'jt-sidebar-section', collapsible: false, collapsed: false, items: ['intro'] },
+    { type: 'category', label: 'Reference', className: 'jt-sidebar-section', collapsible: false, collapsed: false, items: ['api'] },
+  ],
+}
+```
+
+The sidebar scroll container also clips horizontal overflow, so a wide custom row
+cannot add a horizontal scrollbar.
+
 ## CLI
 
 `shared-docs` scaffolds a Docusaurus docs site wired to this package. It has no

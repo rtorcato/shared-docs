@@ -84,6 +84,9 @@ body,
 .theme-doc-sidebar-container > div:first-child {
 	height: 100%;
 	overflow-y: auto;
+	/* Guard: a wide custom row must never add a horizontal scrollbar. The
+	   .menu's 12px side padding keeps focus rings inside the clipped box. */
+	overflow-x: hidden;
 	overscroll-behavior: contain;
 }
 
@@ -96,6 +99,44 @@ body,
 .menu__list .menu__list {
 	padding-left: 8px;
 }
+/* Opt-in section header: set `className: 'jt-sidebar-section'` on a top-level
+   category in sidebars.ts. Non-collapsible label, hairline divider above
+   (none on the first section), flat child links. No effect until a site adds it. */
+.menu__list-item.jt-sidebar-section {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--jt-border);
+}
+.menu__list-item.jt-sidebar-section:first-child {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+.jt-sidebar-section > .menu__list-item-collapsible {
+	pointer-events: none;
+	cursor: default;
+}
+.jt-sidebar-section > .menu__list-item-collapsible:hover {
+	background: transparent;
+}
+.jt-sidebar-section > .menu__list-item-collapsible .menu__link {
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--jt-muted);
+	background: transparent;
+}
+.jt-sidebar-section > .menu__list-item-collapsible .menu__caret {
+	display: none;
+}
+.jt-sidebar-section > .menu__list {
+	padding-left: 0;
+	display: block;
+	height: auto;
+	overflow: visible;
+}
+
 .menu__link {
 	border-radius: 8px;
 	color: var(--jt-muted);
