@@ -96,7 +96,8 @@ overrides the plugin's.
 - `copyright(builtWith?): string` — footer copyright line, stamped with the current
   year. Defaults to `'Docusaurus'`; a Fumadocs site passes `copyright('Fumadocs')`.
 - `GITHUB_PROFILE: string` — the `@rtorcato` GitHub profile URL.
-- `FamilyMember` — `{ name, tagline, href, dest, accent }`.
+- `aiSkills(): FamilyMember[]` — the `group: 'ai'` entries, in `FAMILY` order.
+- `FamilyMember` — `{ name, tagline, href, dest, accent, group?, short? }`.
 
 Two behaviours worth knowing, both intentional:
 
@@ -143,6 +144,13 @@ import UseWithAI from '@rtorcato/shared-docs/components/UseWithAI'
 - `skill` / `name` (optional): the skill directory under `skills/` and the display
   name in the intro line. Both default to `plugin`.
 - `blurb` (optional): replaces the intro line.
+
+### `<AiSkills>` on an -ai skill repo's site
+
+`<AiSkills self="print3d-ai" />` renders the "Part of the -ai skills" row: one card
+per `group: 'ai'` entry in `FAMILY`, with the site's own card highlighted. To add a
+repo, give its `FAMILY` entry `group: 'ai'` and a `short` tagline, and its
+`brand/favicon.svg` to `src/components/aiIcons.ts`.
 
 ## Adding / editing a sibling
 

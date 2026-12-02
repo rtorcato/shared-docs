@@ -14,6 +14,10 @@ export type FamilyMember = {
 	dest: 'Docs' | 'GitHub'
 	/** Each project's brand hue (brightened for the dark card), used to tint the card title. */
 	accent: string
+	/** Set on the -ai skill repos; `<AiSkills>` lists every member with `group: 'ai'`. */
+	group?: 'ai'
+	/** A few words for the `<AiSkills>` card, where the full tagline is too long. */
+	short?: string
 }
 
 /** Short nav/footer label, derived from the package name — no redundant field. */
@@ -94,6 +98,8 @@ export const FAMILY: FamilyMember[] = [
 		href: 'https://docs.torcato.dev/repo-ai/',
 		dest: 'Docs',
 		accent: '#f472b6',
+		group: 'ai',
+		short: 'Issues to reviewed PRs.',
 	},
 	{
 		name: '@rtorcato/brand-kit',
@@ -124,6 +130,8 @@ export const FAMILY: FamilyMember[] = [
 		href: 'https://github.com/rtorcato/video-ai',
 		dest: 'GitHub',
 		accent: '#818cf8',
+		group: 'ai',
+		short: 'Explainer videos from HTML.',
 	},
 	{
 		name: 'design-ai',
@@ -132,5 +140,17 @@ export const FAMILY: FamilyMember[] = [
 		href: 'https://github.com/rtorcato/design-ai',
 		dest: 'GitHub',
 		accent: '#d4d4d8',
+		group: 'ai',
+		short: 'Pages, motion and images.',
+	},
+	{
+		name: 'print3d-ai',
+		tagline:
+			'Agent skills for 3D printing: parametric models, mesh checks, slicing and Bambu printer control.',
+		href: 'https://github.com/rtorcato/print3d-ai',
+		dest: 'GitHub',
+		accent: '#f43f5e',
+		group: 'ai',
+		short: 'Parts, sliced and printed.',
 	},
 ]
