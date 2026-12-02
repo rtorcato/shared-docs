@@ -2,7 +2,7 @@
   {
     "name": "@rtorcato/shared-docs",
     "path": "dist/index.js",
-    "limit": "1.4 kB"
+    "limit": "1.55 kB"
   },
   {
     "name": "@rtorcato/shared-docs/components/InstallTabs",
@@ -19,7 +19,7 @@
   {
     "name": "@rtorcato/shared-docs/components/Siblings",
     "path": "dist/components/Siblings.js",
-    "limit": "1.2 kB",
+    "limit": "1.35 kB",
     "ignore": ["react", "react-dom", "@docusaurus/Link", "./Siblings.module.css"]
   },
   {
@@ -34,5 +34,11 @@
       "./CommandBlock.module.css",
       "./InstallTabs.module.css"
     ]
+  },
+  {
+    "name": "@rtorcato/shared-docs/components/AiSkills",
+    "path": "dist/components/AiSkills.js",
+    "limit": "2.1 kB",
+    "ignore": ["react", "react-dom", "@docusaurus/Link", "./AiSkills.module.css"]
   }
 ]

@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import {
 	FAMILY,
 	GITHUB_PROFILE,
+	aiSkills,
 	HOME,
 	copyright,
 	footerCopyright,
@@ -96,4 +97,20 @@ test('footerCopyright() adds the Buy me a coffee link, opening in a new tab', ()
 		)
 	)
 	assert.ok(!copyright().includes('buymeacoffee'))
+})
+
+test('aiSkills() is the group: ai entries, in FAMILY order, each with a short tagline', () => {
+	const ai = aiSkills()
+	assert.deepEqual(
+		ai.map((m) => label(m)),
+		['repo-ai', 'video-ai', 'design-ai', 'print3d-ai']
+	)
+	for (const m of ai) assert.ok(m.short?.length > 0, `${m.name}: missing short`)
+	for (const m of FAMILY.filter((m) => m.group !== 'ai'))
+		assert.equal(m.short, undefined, `${m.name}: short is only read by <AiSkills>`)
+})
+
+test('every aiSkills() entry has a bundled icon', async () => {
+	const { AI_ICONS } = await import('../dist/components/aiIcons.js')
+	for (const m of aiSkills()) assert.match(AI_ICONS[m.name] ?? '', /^<svg /, `${m.name}: no icon`)
 })

@@ -1,0 +1,121 @@
+/* AiSkills.module.css — the "Part of the -ai skills" row.
+   Same rules as Siblings.module.css: themed via the --jt-* tokens with
+   light-dark() fallbacks from repo-tooling's theme-tokens.css, each card's
+   family accent arrives inline as --ai-accent, flat (no gradients). */
+
+.section {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 54px 24px 80px;
+}
+.h2 {
+	margin: 0 0 8px;
+	font-size: 30px;
+	letter-spacing: -0.02em;
+	font-weight: 800;
+	color: var(--jt-heading, light-dark(#0a0e16, #ffffff));
+}
+.sub {
+	margin: 0 0 24px;
+	font-size: 16px;
+	color: var(--jt-muted, light-dark(#5b6675, #94a1b4));
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 16px;
+}
+.card {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 20px;
+	background: var(--jt-surface, light-dark(#ffffff, #111824));
+	border: 1px solid var(--jt-border, light-dark(rgba(12, 18, 28, 0.1), rgba(255, 255, 255, 0.08)));
+	border-radius: 16px;
+	/* biome-ignore lint/complexity/noImportantStyles: Docusaurus <Link> ships an
+	   underline on cards that only !important beats. */
+	text-decoration: none !important;
+	color: inherit;
+	transition:
+		transform 0.15s,
+		border-color 0.15s;
+}
+/* Same light/dark mix as Siblings: the light half darkens the accent so the
+   border holds contrast on white. */
+a.card:hover,
+a.card:focus-visible {
+	border-color: light-dark(color-mix(in srgb, var(--ai-accent) 55%, #000), var(--ai-accent));
+}
+a.card:hover {
+	transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+	a.card:hover {
+		transform: none;
+	}
+	.card {
+		transition: none;
+	}
+}
+.self {
+	border-color: color-mix(in srgb, var(--ai-accent) 55%, transparent);
+	background: color-mix(
+		in srgb,
+		var(--ai-accent) 8%,
+		var(--jt-surface, light-dark(#ffffff, #111824))
+	);
+}
+.icon {
+	flex: none;
+	display: block;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: var(--ai-accent);
+}
+.text {
+	min-width: 0;
+	/* room for the dest label in the top-right corner */
+	padding-right: 56px;
+}
+.self .text {
+	padding-right: 0;
+}
+.name {
+	font-family: var(--ifm-font-family-monospace, ui-monospace, SFMono-Regular, Menlo, monospace);
+	font-weight: 700;
+	font-size: 15px;
+	margin-bottom: 4px;
+	overflow-wrap: anywhere;
+	color: var(--jt-heading, light-dark(#0a0e16, #ffffff));
+}
+.desc {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--jt-muted, light-dark(#5b6675, #94a1b4));
+}
+.dest {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	font-size: 12px;
+	color: light-dark(#5f6b7a, #768397); /* AA, see InstallTabs.module.css .prompt */
+}
+
+@media (max-width: 999px) {
+	.section {
+		padding-bottom: 56px;
+	}
+	.grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 560px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}

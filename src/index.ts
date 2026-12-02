@@ -17,6 +17,9 @@ export type FamilyLink = { label: string; href: string }
 export const siblings = (selfName: string): FamilyMember[] =>
 	FAMILY.filter((m) => m.name !== selfName)
 
+/** The -ai skill repos (`group: 'ai'`), in `FAMILY` order — the `<AiSkills>` grid. */
+export const aiSkills = (): FamilyMember[] => FAMILY.filter((m) => m.group === 'ai')
+
 /**
  * Nav-dropdown / footer link items for the whole family (short label + href).
  * Spread into a navbar dropdown or footer column (Docusaurus, Fumadocs, or any framework).
