@@ -8,7 +8,7 @@
  *
  *   @import "./_jt-tokens.css";
  *   :root            { --ifm-color-primary: #F38020; --jt-accent: #F38020; }
- *   [data-theme=dark]{ --ifm-color-primary: #ff9a4d; --jt-accent: #ff9a4d; }
+ *   html[data-theme=dark]{ --ifm-color-primary: #ff9a4d; --jt-accent: #ff9a4d; }
  *
  * The default accent below is Docusaurus's neutral green — meant to be replaced.
  */
@@ -56,7 +56,7 @@
 }
 
 /* ---------- Dark ---------- */
-[data-theme="dark"] {
+html[data-theme="dark"] {
 	--ifm-color-primary: #25c2a0;
 
 	--ifm-background-color: #0a0e16;
