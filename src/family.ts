@@ -153,4 +153,13 @@ export const FAMILY: FamilyMember[] = [
 		group: 'ai',
 		short: 'Parts, sliced and printed.',
 	},
+	{
+		name: 'sound-ai',
+		tagline: 'Agent skills for audio: transcripts, voices and clean audio, produced by your agent.',
+		href: 'https://github.com/rtorcato/sound-ai',
+		dest: 'GitHub',
+		accent: '#a855f7',
+		group: 'ai',
+		short: 'Voices, transcripts and clean audio.',
+	},
 ]
