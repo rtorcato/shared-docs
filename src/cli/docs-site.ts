@@ -701,10 +701,20 @@ export async function generateDocsSite(
 	const modules = options.typedoc ? typedocModules(pkg) : []
 	const written: string[] = []
 
+	// #207: the shipped sync-changelog is the semantic-release variant. A Changesets repo keeps
+	// its own Changesets-aware copy, so `--update` must not replace it.
+	const changesets = await exists(path.join(dir, '.changeset'))
+
 	for (const [asset, target] of shippedFiles({ ...options, typedoc: modules.length > 0 })) {
 		const contents = await readFile(new URL(asset, ASSETS))
 		const file = path.join(dir, target)
-		if (options.update && (await exists(file)) && !contents.equals(await readFile(file))) {
+		const keepOwn = changesets && asset === 'sync-changelog.mjs'
+		if (
+			options.update &&
+			!keepOwn &&
+			(await exists(file)) &&
+			!contents.equals(await readFile(file))
+		) {
 			await writeFile(file, contents)
 			written.push(target)
 			continue

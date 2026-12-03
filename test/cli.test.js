@@ -94,6 +94,17 @@ test('init --update replaces a drifted shipped asset but not the config', () => 
 	assert.equal(readFileSync(cfg, 'utf8'), 'export default {}\n')
 })
 
+test('init --update leaves a Changesets repo\'s sync-changelog.mjs alone (#207)', () => {
+	const dir = repo()
+	run(dir, 'init')
+	mkdirSync(join(dir, '.changeset'))
+	const sync = join(dir, 'scripts/sync-changelog.mjs')
+	writeFileSync(sync, '// changesets-aware\n')
+	const { written } = JSON.parse(run(dir, 'init', '--update', '--json').stdout)
+	assert.ok(!written.includes('scripts/sync-changelog.mjs'))
+	assert.equal(readFileSync(sync, 'utf8'), '// changesets-aware\n')
+})
+
 test('brand is a deprecated alias that points at brand-kit and exits 0', () => {
 	const dir = repo()
 	const r = run(dir, 'brand')
