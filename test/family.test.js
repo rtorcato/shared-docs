@@ -103,7 +103,7 @@ test('aiSkills() is the group: ai entries, in FAMILY order, each with a short ta
 	const ai = aiSkills()
 	assert.deepEqual(
 		ai.map((m) => label(m)),
-		['repo-ai', 'video-ai', 'design-ai', 'print3d-ai']
+		['repo-ai', 'video-ai', 'design-ai', 'print3d-ai', 'sound-ai']
 	)
 	for (const m of ai) assert.ok(m.short?.length > 0, `${m.name}: missing short`)
 	for (const m of FAMILY.filter((m) => m.group !== 'ai'))
