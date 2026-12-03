@@ -6,7 +6,7 @@ description: Use when wiring a docs site's navbar dropdown, footer, copyright li
 # Using @rtorcato/shared-docs
 
 `@rtorcato/shared-docs` is the single source of truth for the `@rtorcato` open-source
-projects — the list itself, plus framework-neutral nav/footer builders and four
+projects — the list itself, plus framework-neutral nav/footer builders and five
 Docusaurus React components. ESM-only, Node ≥22, React 18/19 as a peer dep.
 
 Install: `pnpm add -D @rtorcato/shared-docs`
@@ -23,7 +23,7 @@ Install: `pnpm add -D @rtorcato/shared-docs`
    `'@rtorcato/cf-common'`, not `'cf-common'`.
 
 3. **The root export is framework-neutral; the components are Docusaurus-only.**
-   `Siblings` and `UseWithAI` import `@docusaurus/Link` and `@theme/CodeBlock`.
+   `Siblings`, `AiSkills` and `UseWithAI` import `@docusaurus/Link` (`UseWithAI` also `@theme/CodeBlock`).
    In Fumadocs or any non-Docusaurus site use the data helpers and render your own
    markup. `InstallTabs` and `CommandBlock` are plain React and work anywhere.
 
@@ -49,7 +49,8 @@ Install: `pnpm add -D @rtorcato/shared-docs`
 | `label` | `(m: FamilyMember) => string` | short label; strips `@rtorcato/` **and nothing else** |
 | `copyright` | `(builtWith?: string) => string` | footer line; defaults to `'Docusaurus'`, Fumadocs passes `copyright('Fumadocs')` |
 | `GITHUB_PROFILE` | `string` | `https://github.com/rtorcato` |
-| `FamilyMember` | `{ name, tagline, href, dest: 'Docs' \| 'GitHub', accent }` | type only |
+| `aiSkills` | `() => FamilyMember[]` | the `group: 'ai'` entries, in `FAMILY` order — the -ai skill repos |
+| `FamilyMember` | `{ name, tagline, href, dest: 'Docs' \| 'GitHub', accent, group?, short? }` | type only; `group: 'ai'` and `short` (a one-line tagline) are set on the -ai skill repos |
 | `FamilyLink` | `{ label, href }` | type only |
 
 ```ts
@@ -89,6 +90,7 @@ Each is a **default** export on its own subpath.
 | `/components/Siblings` | `{ self: string }` | the "Sibling projects" card grid, excluding `self` |
 | `/components/InstallTabs` | `{ pkg: string }` | npm/pnpm/yarn/bun tabs with a copy button |
 | `/components/CommandBlock` | `{ commands: string[] }` | a stack of copyable command rows |
+| `/components/AiSkills` | `{ self: string }` (package or short name) | the "Part of the -ai skills" row: one card per `group: 'ai'` entry, the site's own card highlighted |
 | `/components/UseWithAI` | `{ repo, plugin, pkg?, agentsPath?, skill?, name?, blurb? }` | the "Use with AI" section — skills CLI, Claude Code plugin install, and AGENTS.md (from `pkg` in node_modules, or from the repo when `pkg` is omitted) |
 
 ```tsx
@@ -103,11 +105,24 @@ import Siblings from '@rtorcato/shared-docs/components/Siblings'
 `InstallTabs` also exports a named `CopyIcon({ done })` — reuse it rather than
 adding a second copy icon.
 
+## Sidebar section headers
+
+Set `className: 'jt-sidebar-section'` on a top-level sidebar category in `sidebars.ts` to
+get a non-collapsible small-caps label with a hairline divider above it (none on the
+first section) and flat child links. Works in both themes and the mobile drawer; nothing
+changes until a site opts in. The sidebar scroll container also clips horizontal
+overflow, so a wide custom row can't add a horizontal scrollbar.
+
+```ts
+{ type: 'category', label: 'Guides', className: 'jt-sidebar-section', collapsible: false, collapsed: false, items: ['intro'] }
+```
+
 ## Editing the list
 
 Edit `src/family.ts` only — it's the one source of truth.
 
-1. Add or change the `FamilyMember` entry. `href` prefers the published docs site,
+1. Add or change the `FamilyMember` entry. For an -ai skill repo set `group: 'ai'` and a
+   `short` tagline, and add its `brand/favicon.svg` to `src/components/aiIcons.ts`. `href` prefers the published docs site,
    falling back to the GitHub repo with `dest: 'GitHub'`. **Verify the `href`
    resolves** — four entries have silently drifted to dead links before.
 2. `pnpm build`, then commit `src/` and `dist/` **together**. `dist/` is committed
