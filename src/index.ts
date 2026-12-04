@@ -48,3 +48,23 @@ export const copyright = (builtWith = 'Docusaurus'): string =>
  */
 export const footerCopyright = (builtWith?: string): string =>
 	`<div class="rt-home-footer"><a href="${HOME.href}">← ${HOME.label}</a><span class="rt-home-dot" aria-hidden="true">·</span><a href="${COFFEE.href}" target="_blank" rel="noopener noreferrer" aria-label="${COFFEE.label} (opens in new tab)"><svg class="rt-home-coffee" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><!-- lucide coffee, ISC --><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>${COFFEE.label}</a></div>${copyright(builtWith)}`
+
+const esc = (v: string): string =>
+	v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/**
+ * Navbar version chip: a Docusaurus `type: 'html'` navbar item linking to the
+ * changelog. Put it first in the right-hand items, before GitHub and npm.
+ *
+ * @example { type: 'html', position: 'right', value: versionChip('1.20.0', '/changelog') }
+ */
+export const versionChip = (version: string, href: string): string =>
+	`<a class="jt-version-chip" href="${esc(href)}" aria-label="Version ${esc(version.replace(/^v/, ''))}, changelog">v${esc(version.replace(/^v/, ''))}</a>`
+
+/**
+ * Footer about block: the first footer column's single `html` item, holding the
+ * site mark, package name and one-line description. Give that column
+ * `className: 'jt-footer-about'` (and the Projects column `jt-footer-projects`).
+ */
+export const footerAbout = (opts: { name: string; description: string; logo?: string }): string =>
+	`<div class="jt-footer-about__head">${opts.logo ? `<img class="jt-footer-about__mark" src="${esc(opts.logo)}" alt="" width="24" height="24">` : ''}<span class="jt-footer-about__name">${esc(opts.name)}</span></div><p class="jt-footer-about__desc">${esc(opts.description)}</p>`

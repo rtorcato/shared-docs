@@ -54,6 +54,23 @@
 			"types": "./dist/components/UseWithAI.d.ts",
 			"default": "./dist/components/UseWithAI.js"
 		},
+		"./components/Pills": {
+			"types": "./dist/components/Pills.d.ts",
+			"default": "./dist/components/Pills.js"
+		},
+		"./components/FeatureGrid": {
+			"types": "./dist/components/FeatureGrid.d.ts",
+			"default": "./dist/components/FeatureGrid.js"
+		},
+		"./components/NextSteps": {
+			"types": "./dist/components/NextSteps.d.ts",
+			"default": "./dist/components/NextSteps.js"
+		},
+		"./npm": {
+			"types": "./dist/npm.d.ts",
+			"import": "./dist/npm.js",
+			"default": "./dist/npm.js"
+		},
 		"./docusaurus": {
 			"types": "./dist/docusaurus/index.d.ts",
 			"default": "./dist/docusaurus/index.js"

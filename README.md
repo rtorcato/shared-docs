@@ -152,6 +152,95 @@ per `group: 'ai'` entry in `FAMILY`, with the site's own card highlighted. To ad
 repo, give its `FAMILY` entry `group: 'ai'` and a `short` tagline, and its
 `brand/favicon.svg` to `src/components/aiIcons.ts`.
 
+## Docs-page layout
+
+The shared pieces of the docs-page layout (DESIGN.md, "Docs page"). Colour comes
+only from the `--jt-*` tokens, so each site renders in its own accent.
+
+### Components
+
+```tsx
+import Pills from '@rtorcato/shared-docs/components/Pills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+<Pills version="1.20.0" downloads={downloads} license="MIT" node=">=22" format="ESM" deps={0} />
+
+<FeatureGrid>
+  <FeatureCard icon="zap" title="Tree-shakeable">Import only what you use.</FeatureCard>
+  <FeatureCard icon="shield" title="Typed errors">Every failure is a typed error.</FeatureCard>
+</FeatureGrid>
+
+<NextSteps items={[{ to: '/docs/usage', title: 'Usage guide', description: 'Common patterns', icon: 'book' }]} />
+```
+
+- `Pills`: the meta-pill row under a page's lead, which replaces the badge row.
+  `version` is required. Leave out a prop, or pass `null` for `downloads`, and its
+  pill is hidden.
+- `FeatureGrid` / `FeatureCard`: two columns, or one under 720px.
+- `NextSteps`: link cards that close a page.
+- `icon` takes a built-in lucide glyph name (`zap`, `shield`, `code`, `package`,
+  `terminal`, `book`, `layers`, `file`, `database`, `plug`, `globe`, `lock`,
+  `check`, `search`) or your own node, such as a `lucide-react` icon.
+
+Fetch the downloads figure at build time, in an async `docusaurus.config.ts`.
+`fetchMonthlyDownloads` resolves to `null` on any failure, so the pill hides and
+the build doesn't fail:
+
+```ts
+import { fetchMonthlyDownloads } from '@rtorcato/shared-docs/npm'
+
+export default async function createConfig() {
+  const downloads = await fetchMonthlyDownloads('@rtorcato/cf-common')
+  return { /* … */ customFields: { downloads } }
+}
+```
+
+### Theme plugin
+
+With `plugins: ['@rtorcato/shared-docs/docusaurus']` a site also gets these, and
+swizzles nothing:
+
+- **Code block bar.** A block with a `title` gets a bar holding the file icon and
+  filename, a language tag, and the Copy button. Blocks without a title look the
+  same as before.
+- **TOC help card.** "Found a bug or missing helper?" and an `Open an issue ↗`
+  link sit under "On this page". The card also shows on pages with no headings.
+  The repo comes from `themeConfig.sharedDocs.repoUrl`, or else from the first
+  navbar item that links to a github.com repo. If neither exists, there is no card.
+- **Search hint.** A `⌘K` hint (`Ctrl K` off macOS) shows in the navbar search
+  box, and the shortcut focuses the box. A site with no search plugin shows
+  neither. DocSearch keeps its own hint.
+
+The version chip and the footer about block are config helpers from the root
+entry:
+
+```ts
+import { footerAbout, versionChip } from '@rtorcato/shared-docs'
+
+// navbar.items, first on the right:
+{ type: 'html', position: 'right', value: versionChip('1.20.0', '/docs/changelog') }
+
+// footer.links: the about column first, then Projects in two columns:
+{ className: 'jt-footer-about', items: [{ html: footerAbout({ name: 'cf-common', description: '…', logo: '/img/logo.svg' }) }] },
+{ title: 'Projects', className: 'jt-footer-projects', items: projectFamilyItems() },
+```
+
+### CSS (`assets/theme.css`)
+
+`shared-docs init --update` carries these rules:
+
+- `:::info` and `:::note` use the accent. Every admonition gets the same shape.
+- Line numbers are dimmed, and highlighted lines get the soft accent with a left
+  bar.
+- `jt-sidebar-section` labels and the active link's accent bar.
+- The footer's `jt-footer-about` and `jt-footer-projects` columns.
+
+**Contrast.** Accent text on `--jt-accent-soft` misses 4.5:1 for every site's
+light accent (2.1 to 4.4:1). In light mode that text (the active sidebar link,
+the version pill and admonition links) uses `--jt-heading`, and the bar and
+border keep the accent. Every dark accent passes (5.4 to 9.1:1).
+
 ## Adding / editing a sibling
 
 Edit `src/family.ts` and commit. `dist/` is build output and isn't tracked —
