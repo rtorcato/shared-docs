@@ -1,13 +1,13 @@
 ---
 name: shared-docs
-description: Use when wiring a docs site's navbar dropdown, footer, copyright line, or "Sibling projects" grid in a project that depends on @rtorcato/shared-docs, or when adding/editing a member of the @rtorcato sibling list. Covers the FAMILY data, the nav/footer builders, the Docusaurus components and their subpath imports, and the two intentional footguns in siblings() and label().
+description: Use when wiring a docs site's navbar dropdown, footer, copyright line, "Sibling projects" grid, or docs-page layout (version/downloads pills, feature grid, next-steps cards) in a project that depends on @rtorcato/shared-docs, or when adding/editing a member of the @rtorcato sibling list. Covers the FAMILY data, the nav/footer builders (including `versionChip()` and `footerAbout()`), the Docusaurus components (including `Pills`, `FeatureGrid` and `NextSteps`) and their subpath imports, and the two intentional footguns in siblings() and label().
 ---
 
 # Using @rtorcato/shared-docs
 
 `@rtorcato/shared-docs` is the single source of truth for the `@rtorcato` open-source
 projects — the list itself, plus framework-neutral nav/footer builders and five
-Docusaurus React components. ESM-only, Node ≥22, React 18/19 as a peer dep.
+Docusaurus React components (siblings, install/command blocks, and the docs-page layout: pills, feature grid, next steps). ESM-only, Node ≥22, React 18/19 as a peer dep.
 
 Install: `pnpm add -D @rtorcato/shared-docs`
 
@@ -23,9 +23,9 @@ Install: `pnpm add -D @rtorcato/shared-docs`
    `'@rtorcato/cf-common'`, not `'cf-common'`.
 
 3. **The root export is framework-neutral; the components are Docusaurus-only.**
-   `Siblings`, `AiSkills` and `UseWithAI` import `@docusaurus/Link` (`UseWithAI` also `@theme/CodeBlock`).
+   `Siblings`, `AiSkills`, `UseWithAI` and `NextSteps` import `@docusaurus/Link` (`UseWithAI` also `@theme/CodeBlock`).
    In Fumadocs or any non-Docusaurus site use the data helpers and render your own
-   markup. `InstallTabs` and `CommandBlock` are plain React and work anywhere.
+   markup. `InstallTabs`, `CommandBlock`, `Pills` and `FeatureGrid` are plain React and work anywhere. Adopt the docs-page layout (`Pills`, `FeatureGrid`, `NextSteps`) alongside `Siblings`, `AiSkills` and `UseWithAI` on a site's intro page.
 
 4. **Import components from their subpath.** Each ships its own CSS module, imported
    by the component itself — there is no separate stylesheet to pull in.
@@ -91,6 +91,9 @@ Each is a **default** export on its own subpath.
 | `/components/InstallTabs` | `{ pkg: string }` | npm/pnpm/yarn/bun tabs with a copy button |
 | `/components/CommandBlock` | `{ commands: string[] }` | a stack of copyable command rows |
 | `/components/AiSkills` | `{ self: string }` (package or short name) | the "Part of the -ai skills" row: one card per `group: 'ai'` entry, the site's own card highlighted |
+| `/components/Pills` | `{ version, downloads?, license?, node?, format?, deps? }` | the meta-pill row under a docs page's lead: accent version pill, then `12.3k/month` downloads, licence, `Node >=22`, format, dependency count. Omit or pass `null` for `downloads` to hide that pill |
+| `/components/FeatureGrid` | `{ children }`; `FeatureCard` (named export): `{ icon, title, children }` | two-column grid of feature cards (one column under 720px) that replaces an intro's bullet list. `icon` is a built-in lucide glyph name or your own node |
+| `/components/NextSteps` | `{ items: { to, title, description?, icon? }[] }` | the "Next steps" link-card grid that closes a docs page; `icon` defaults to `book` |
 | `/components/UseWithAI` | `{ repo, plugin, pkg?, agentsPath?, skill?, name?, blurb? }` | the "Use with AI" section — skills CLI, Claude Code plugin install, and AGENTS.md (from `pkg` in node_modules, or from the repo when `pkg` is omitted) |
 
 ```tsx
@@ -102,8 +105,37 @@ import Siblings from '@rtorcato/shared-docs/components/Siblings'
 <Siblings self="@rtorcato/cf-common" />
 ```
 
+```tsx
+import Pills from '@rtorcato/shared-docs/components/Pills'
+import FeatureGrid, { FeatureCard } from '@rtorcato/shared-docs/components/FeatureGrid'
+import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
+
+<Pills version="1.21.0" downloads={downloads} license="MIT" node=">=22" format="ESM" deps={0} />
+<FeatureGrid><FeatureCard icon="book" title="Typed">Full types.</FeatureCard></FeatureGrid>
+<NextSteps items={[{ to: '/guide', title: 'Guide', description: 'Start here' }]} />
+```
+
 `InstallTabs` also exports a named `CopyIcon({ done })` — reuse it rather than
 adding a second copy icon.
+
+## Navbar version chip, footer about, downloads
+
+Root-export builders that return HTML strings for Docusaurus `type: 'html'` items:
+
+| Export | Signature | Use |
+|---|---|---|
+| `versionChip` | `(version: string, href: string) => string` | navbar chip (`v1.20.0`) linking to the changelog; a leading `v` is stripped. Put it first in the right-hand navbar items |
+| `footerAbout` | `({ name, description, logo? }) => string` | the first footer column's single `html` item: site mark, package name and one-line description |
+
+```ts
+navbar: { items: [{ type: 'html', position: 'right', value: versionChip('1.20.0', '/changelog') }] },
+footer: { links: [
+  { className: 'jt-footer-about', items: [{ html: footerAbout({ name: '@rtorcato/cf-common', description: 'Cloudflare helpers.' }) }] },
+  { className: 'jt-footer-projects', title: 'Projects', items: PROJECT_FAMILY },
+] },
+```
+
+`fetchMonthlyDownloads(pkg, timeoutMs = 5000)` from `@rtorcato/shared-docs/npm` returns the last month's npm downloads, or `null` on any failure (so the pill hides instead of failing the build). Call it at build time, e.g. in an async `docusaurus.config.ts` into `customFields`, and pass the result to `<Pills downloads>`. `formatDownloads(n)` from the same subpath formats it (`12345` → `12.3k`).
 
 ## Sidebar section headers
 
