@@ -1,0 +1,44 @@
+/* FeatureGrid.module.css — DESIGN.md "Docs page" §2. Tokens only. */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 0 0 28px;
+}
+@media (max-width: 719px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+.card {
+	padding: 20px;
+	border-radius: 14px;
+	border: 1px solid var(--jt-border);
+	background: var(--jt-surface);
+}
+/* The same tint as the family mark: the soft accent fill. */
+.tile {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin-bottom: 12px;
+	border-radius: 9px;
+	background: var(--jt-accent-soft);
+	color: var(--jt-accent);
+}
+.title {
+	margin: 0 0 6px;
+	font-size: 15.5px;
+	font-weight: 650;
+	color: var(--jt-heading);
+}
+.body {
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--jt-muted);
+}
+.body > :last-child {
+	margin-bottom: 0;
+}

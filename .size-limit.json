@@ -2,25 +2,39 @@
   {
     "name": "@rtorcato/shared-docs",
     "path": "dist/index.js",
-    "limit": "1.55 kB"
+    "limit": "1.75 kB"
   },
   {
     "name": "@rtorcato/shared-docs/components/InstallTabs",
     "path": "dist/components/InstallTabs.js",
     "limit": "800 B",
-    "ignore": ["react", "react-dom", "./InstallTabs.module.css"]
+    "ignore": [
+      "react",
+      "react-dom",
+      "./InstallTabs.module.css"
+    ]
   },
   {
     "name": "@rtorcato/shared-docs/components/CommandBlock",
     "path": "dist/components/CommandBlock.js",
     "limit": "600 B",
-    "ignore": ["react", "react-dom", "./CommandBlock.module.css", "./InstallTabs.module.css"]
+    "ignore": [
+      "react",
+      "react-dom",
+      "./CommandBlock.module.css",
+      "./InstallTabs.module.css"
+    ]
   },
   {
     "name": "@rtorcato/shared-docs/components/Siblings",
     "path": "dist/components/Siblings.js",
     "limit": "1.35 kB",
-    "ignore": ["react", "react-dom", "@docusaurus/Link", "./Siblings.module.css"]
+    "ignore": [
+      "react",
+      "react-dom",
+      "@docusaurus/Link",
+      "./Siblings.module.css"
+    ]
   },
   {
     "name": "@rtorcato/shared-docs/components/UseWithAI",
@@ -39,6 +53,47 @@
     "name": "@rtorcato/shared-docs/components/AiSkills",
     "path": "dist/components/AiSkills.js",
     "limit": "2.2 kB",
-    "ignore": ["react", "react-dom", "@docusaurus/Link", "./AiSkills.module.css"]
+    "ignore": [
+      "react",
+      "react-dom",
+      "@docusaurus/Link",
+      "./AiSkills.module.css"
+    ]
+  },
+  {
+    "name": "@rtorcato/shared-docs/components/Pills",
+    "path": "dist/components/Pills.js",
+    "limit": "600 B",
+    "ignore": [
+      "react",
+      "react-dom",
+      "./Pills.module.css"
+    ]
+  },
+  {
+    "name": "@rtorcato/shared-docs/components/FeatureGrid",
+    "path": "dist/components/FeatureGrid.js",
+    "limit": "1.25 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "./FeatureGrid.module.css"
+    ]
+  },
+  {
+    "name": "@rtorcato/shared-docs/components/NextSteps",
+    "path": "dist/components/NextSteps.js",
+    "limit": "1.3 kB",
+    "ignore": [
+      "react",
+      "react-dom",
+      "./NextSteps.module.css",
+      "@docusaurus/Link"
+    ]
+  },
+  {
+    "name": "@rtorcato/shared-docs/npm",
+    "path": "dist/npm.js",
+    "limit": "400 B"
   }
 ]

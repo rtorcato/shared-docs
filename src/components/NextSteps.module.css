@@ -1,0 +1,60 @@
+/* NextSteps.module.css — DESIGN.md "Docs page" §5. Tokens only. */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin: 28px 0 8px;
+}
+@media (max-width: 719px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+.card {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	min-height: 44px;
+	padding: 16px 18px;
+	border-radius: 14px;
+	border: 1px solid var(--jt-border);
+	background: var(--jt-surface);
+	color: inherit;
+	/* biome-ignore lint/complexity/noImportantStyles: Docusaurus <Link> underlines on hover */
+	text-decoration: none !important;
+	transition: border-color 0.15s;
+}
+.card:hover {
+	border-color: var(--jt-accent-border);
+}
+.card:focus-visible {
+	border-color: var(--jt-accent-border);
+	outline: 2px solid var(--jt-accent);
+	outline-offset: 2px;
+}
+.icon {
+	display: inline-flex;
+	flex: none;
+	margin-top: 2px;
+	color: var(--jt-accent);
+}
+.text {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.title {
+	font-size: 15px;
+	font-weight: 650;
+	color: var(--jt-heading);
+}
+.desc {
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--jt-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+	.card {
+		transition: none;
+	}
+}
