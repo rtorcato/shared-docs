@@ -276,6 +276,100 @@ glow.
 - `alt` / `aria-label` is the package name. In the hero the mark is decorative
   next to the wordmark, so use `alt=""`.
 
+## Docs page
+
+Every docs site moves to one docs-page layout. rtorcato signed off the
+supabase-common mockup on 2026-12-03 and asked on 2026-12-04 for it on every
+site. Each site keeps its own accent and tokens. Nothing in this section adds a
+colour. Mockups (on R2, not in git):
+[dark](https://media.torcato.dev/supabase-common/docs-redesign-dark.png),
+[light](https://media.torcato.dev/supabase-common/docs-redesign-light.png),
+[live HTML](https://media.torcato.dev/supabase-common/docs-redesign.html)
+(add `?theme=light`).
+
+The mockup draws the bolt as a filled shape and leaves the footer's
+`← torcato.dev · ☕ Buy me a coffee` line out. Neither is a change: the navbar
+keeps the family mark (lucide line glyph) and the footer keeps that line.
+
+### What changes
+
+1. **Meta pills replace the badge row.** A `Pills` row under the lead: version
+   (accent pill with a 6px dot), monthly downloads, licence, Node range,
+   module format, dependency count. 28px tall, fully rounded, Geist Mono
+   12.5px/500, `--jt-text` on `--jt-surface2` with a 1px `--jt-border2`. The
+   accent pill uses `--jt-accent` text on `--jt-accent-soft` with a
+   `--jt-accent-border` edge. The shields.io and bundlephobia images go;
+   bundlephobia shows "rate limited" today.
+2. **Feature cards.** The intro's feature bullets become a two-column
+   `FeatureGrid` of cards (one column under 720px): 20px padding, 14px radius,
+   `--jt-surface` with a `--jt-border` edge. Each card has a 34px tinted icon
+   tile (the same tint as the family mark, 9px radius) holding a 17px lucide
+   glyph in the accent, a 15.5px/650 title and a 14px muted body.
+3. **Admonitions use the accent.** `:::info` and `:::note` get
+   `--jt-accent-soft` with a `--jt-accent-border` edge and an accent icon, 12px
+   radius, instead of Infima's blue. `:::warning` and `:::danger` keep their
+   own hues, with the same shape.
+4. **Code block header.** Blocks with a `title` get a 42px bar on
+   `--jt-surface`: file icon and filename (Geist Mono 12.5px), a language tag
+   (11px, bordered), and the Copy button moved into the bar. Line numbers sit
+   at 55% of muted. A highlighted line gets `--jt-accent-soft` plus a 2px inset
+   accent bar on the left. Blocks without a `title` look as they do now.
+5. **Next-step cards.** The closing "Next: …" sentence becomes a two-column
+   `NextSteps` grid of link cards: accent icon, 15px/650 title ending in `→`,
+   13.5px muted line. The border turns `--jt-accent-border` on hover. The doc
+   footer adds "Last updated …" opposite "Edit this page"
+   (`showLastUpdateTime`).
+6. **Grouped sidebar.** Top-level categories become uppercase section labels
+   (11px/600, 0.09em tracking, muted) with the existing `jt-sidebar-section`
+   class. The active link gets the accent text, the soft fill and a 2px accent
+   bar on its left edge. Each site names its own sections; the overview page
+   uses Start here / Reference / Project.
+7. **Navbar.** After `Docs`, a site may show `API` and `Changelog` (still at
+   most two sections, per the navbar standard). On the right: a version chip
+   (Geist Mono 12px, bordered, links to the changelog), GitHub, npm, then the
+   search box with a `⌘K` hint (`Ctrl K` off macOS). A site with no search
+   plugin shows no box.
+8. **TOC help card.** Under "On this page", a small card on `--jt-surface`:
+   "Found a bug or missing helper?" and an `Open an issue ↗` link to the repo's
+   new-issue page. It also shows on pages with no headings, where the TOC is
+   otherwise empty.
+9. **Footer.** The first column becomes an about block: the mark, the package
+   name and its one-line description. The Projects column lays the sibling
+   list out in two columns. The `← torcato.dev · ☕ Buy me a coffee` line and
+   the copyright stay as they are.
+
+### How shared-docs ships it
+
+- **Components:** `Pills`, `FeatureGrid` / `FeatureCard` and `NextSteps`, next
+  to `Siblings` in `src/components/`. They take colour only from the theme
+  tokens. `Pills` takes values as props; a site passes its version, and the
+  downloads figure comes from the npm API at build time, falling back to
+  hiding that pill.
+- **Theme plugin:** the code block bar (`CodeBlock/Content` wrapper), the TOC
+  help card (`TOC` wrapper, repo URL from `themeConfig` or the GitHub navbar
+  item) and the version chip / search hint join the existing plugin, so sites
+  swizzle nothing.
+- **CSS:** admonitions, line highlight, sidebar active bar and footer columns go
+  in `assets/theme.css`, so `shared-docs init --update` carries them.
+- **Per site:** swap the badge row and feature bullets for the components,
+  group `sidebars.ts`, turn on `showLastUpdateTime`, and add `title=` to the
+  intro code sample. supabase-common goes first as the reference, then the
+  rest.
+
+### Rules
+
+- No new colour tokens. Everything uses `--jt-*` / `--ifm-color-primary`, so
+  each site renders in its own accent.
+- Accent text on `--jt-accent-soft` (active sidebar link, accent pill,
+  admonition link) must reach 4.5:1 in both themes on every site. Check it
+  with the real tokens per site before merging; where a light accent misses,
+  use `--jt-heading` for that text and keep the accent for the bar and border.
+- Icons are lucide line glyphs at stroke 2, `aria-hidden`, next to visible
+  text. No filled or brand logos.
+- Cards and link cards keep a 44px minimum hit area and a visible focus ring.
+- The code bar's Copy button keeps the motion from the Motion section.
+- The hero on a site's landing page is out of scope. This covers doc pages.
+
 ## Motion
 
 `assets/theme.css` retunes two transitions that Docusaurus and Infima already
