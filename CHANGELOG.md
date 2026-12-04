@@ -1,5 +1,15 @@
 # @rtorcato/shared-docs
 
+## 1.21.0
+
+### Minor Changes
+
+- 7847775: The docs-page layout. New `Pills`, `FeatureGrid` / `FeatureCard` and `NextSteps` components, plus `fetchMonthlyDownloads` at `@rtorcato/shared-docs/npm`. The Docusaurus plugin now adds a code block bar for titled blocks, a TOC help card (also on pages with no headings) and a `⌘K` / `Ctrl K` search hint. New `versionChip()` and `footerAbout()` config helpers. `theme.css` adds accent admonitions, line-number and highlighted-line styling, the sidebar active-link bar, and the footer about and two-column Projects columns.
+
+### Patch Changes
+
+- 6fb3ddf: `init --update` no longer overwrites `scripts/sync-changelog.mjs` in a Changesets repo (detected by a `.changeset/` directory) with the semantic-release variant.
+
 ## 1.20.0
 
 ### Minor Changes
