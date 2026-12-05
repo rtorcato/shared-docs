@@ -369,6 +369,15 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
 - Cards and link cards keep a 44px minimum hit area and a visible focus ring.
 - The code bar's Copy button keeps the motion from the Motion section.
 - The hero on a site's landing page is out of scope. This covers doc pages.
+- **Scrollbars.** When macOS shows scroll bars all the time (a mouse is
+  connected, or System Settings › Appearance › Show scroll bars is "Always"),
+  Safari and Chrome draw a wide default bar with a solid track. Style the
+  page, sidebar, table of contents and code blocks the same way: a thin bar,
+  thumb `--jt-border` (`--jt-muted` on hover), transparent track, rounded
+  thumb. Use `scrollbar-width: thin` and `scrollbar-color` for Chrome and
+  Firefox, plus a `::-webkit-scrollbar` fallback (8px, transparent track) for
+  Safari. Never hide a scrollbar that scrolls content; the existing
+  `scrollbar-width: none` on the install tab row stays as it is.
 
 ## Motion
 
