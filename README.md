@@ -311,6 +311,6 @@ Options: `--dir`, `--tagline`, `--accent` / `--accent-dark` (hex), `--typedoc`,
 Tagline and accent default to the package's `FAMILY` entry, then `package.json`.
 Files are only written when missing, so re-running never overwrites hand edits.
 `init --update` is the exception: it replaces the shipped verbatim assets
-(`theme.css`, `_jt-tokens.css`, `scripts/*.mjs`) that `doctor` flags as drifted,
+(`theme.css`, `_jt-tokens.css`, `_jt-fonts.css`, `fonts/*.woff2`, `scripts/*.mjs`) that `doctor` flags as drifted,
 and still never touches the generated config, pages or other editable files.
 In a Changesets repo it also keeps your own `scripts/sync-changelog.mjs` instead of replacing it with the semantic-release variant.
