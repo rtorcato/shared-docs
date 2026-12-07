@@ -379,9 +379,16 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    13.5px muted line. The border turns `--jt-accent-border` on hover. The doc
    footer adds "Last updated …" opposite "Edit this page"
    (`showLastUpdateTime`).
-6. **Grouped sidebar.** Top-level categories become uppercase section labels
-   (11px/600, 0.09em tracking, muted) with the existing `jt-sidebar-section`
-   class. The active link gets the accent text, the soft fill and a 2px accent
+6. **Grouped sidebar.** Top-level categories become section titles with the
+   existing `jt-sidebar-section` class: 15px/650, `--jt-heading` colour,
+   sentence case, no extra tracking. A sub-group inside a section (e.g. "Web
+   and UI") is 14px/600 in `--jt-heading`, the same size as a page link and
+   set apart by weight. No title is ever smaller than the page links under it
+   (14px). Section titles and sub-groups never show an active state: no
+   bar, no fill, no accent colour, even when the current page sits under
+   them. A collapsible parent of the current page (e.g. "API Reference") gets
+   accent text only, with no fill and no bar. Only the current page link gets
+   the highlight. The active link gets the accent text, the soft fill and a 2px accent
    bar on its left edge. Each site names its own sections; the overview page
    uses Start here / Reference / Project.
 7. **Navbar.** After `Docs`, a site may show `API` and `Changelog` (still at
