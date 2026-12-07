@@ -671,12 +671,26 @@ async function ensureWorkspace(dir: string): Promise<string | null> {
 	return rel
 }
 
-/** Shipped asset -> target under the repo root. The theme trio is always written; the scripts are opt-in. */
+const GEIST_FONTS = [
+	'Geist-400.woff2',
+	'Geist-500.woff2',
+	'Geist-600.woff2',
+	'Geist-700.woff2',
+	'Geist-800.woff2',
+	'GeistMono-400.woff2',
+	'GeistMono-500.woff2',
+	'GeistMono-600.woff2',
+]
+
+/** Shipped asset -> target under the repo root. The theme files and fonts are always written; the scripts are opt-in. */
 export const shippedFiles = (o: DocsSiteOptions): Array<[asset: string, target: string]> => {
 	const files: Array<[string, string]> = [
 		['sync-changelog.mjs', 'scripts/sync-changelog.mjs'],
 		['theme-tokens.css', `${DOCS_APP}/src/css/_jt-tokens.css`],
 		['theme.css', `${DOCS_APP}/src/css/theme.css`],
+		// Self-hosted Geist: theme-tokens.css imports _jt-fonts.css, which loads ./fonts/*.woff2.
+		['fonts.css', `${DOCS_APP}/src/css/_jt-fonts.css`],
+		...GEIST_FONTS.map((f): [string, string] => [`fonts/${f}`, `${DOCS_APP}/src/css/fonts/${f}`]),
 	]
 	if (o.typedoc) files.push(['typedoc.mjs', 'scripts/typedoc.mjs'])
 	if (o.helpers) files.push(['docs-helpers.mjs', 'scripts/docs-helpers.mjs'])

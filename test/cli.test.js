@@ -1,7 +1,7 @@
 // End-to-end: run the built CLI against a throwaway repo.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -92,6 +92,19 @@ test('init --update replaces a drifted shipped asset but not the config', () => 
 	assert.deepEqual(written, ['apps/docs/src/css/theme.css'])
 	assert.equal(readFileSync(theme, 'utf8'), shipped)
 	assert.equal(readFileSync(cfg, 'utf8'), 'export default {}\n')
+})
+
+test('init self-hosts Geist: fonts are written and nothing loads from Google Fonts (#219)', () => {
+	const dir = repo()
+	run(dir, 'init')
+	const css = join(dir, 'apps/docs/src/css')
+	const tokens = readFileSync(join(css, '_jt-tokens.css'), 'utf8')
+	assert.match(tokens, /@import "\.\/_jt-fonts\.css"/)
+	assert.doesNotMatch(tokens, /googleapis/)
+	const fonts = readFileSync(join(css, '_jt-fonts.css'), 'utf8')
+	assert.match(fonts, /font-display: swap/)
+	assert.ok(existsSync(join(css, 'fonts/Geist-400.woff2')))
+	assert.ok(existsSync(join(css, 'fonts/GeistMono-600.woff2')))
 })
 
 test('init --update leaves a Changesets repo\'s sync-changelog.mjs alone (#207)', () => {

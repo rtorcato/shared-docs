@@ -1,7 +1,7 @@
 // Builds the docs.torcato.dev landing page into docs/site/dist from FAMILY, so the
 // index can never drift from the sibling list every docs site already uses.
 // Node 22 strips the types from family.ts natively; no build step needed.
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs'
 import { FAMILY, label } from '../../src/family.ts'
 
 const esc = (s) =>
@@ -89,7 +89,7 @@ const page404 = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found · docs.torcato.dev</title>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts.css">
 <script>${dataJs}</script>
 <style>
   :root { --bg:#0a0e16; --bg2:#0d131d; --surface:#111824; --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14); --heading:#fff; --text:#dfe5ee; --muted:#9aa5b5; --faint:#6b7687 }
@@ -200,6 +200,10 @@ writeFileSync(
 	)
 )
 writeFileSync('dist/404.html', page404)
+// Self-hosted Geist, from the files the package ships. fonts.css references ./fonts/*.woff2.
+mkdirSync('dist/fonts', { recursive: true })
+cpSync('../../assets/fonts', 'dist/fonts', { recursive: true })
+cpSync('../../assets/fonts.css', 'dist/fonts.css')
 // Sites that moved hosts. Old links live on in published npm READMEs, so redirect them.
 writeFileSync('dist/_redirects', '')
 console.log(`landing: ${FAMILY.length} projects → dist/`)

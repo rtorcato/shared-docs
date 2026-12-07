@@ -14,7 +14,8 @@
  */
 
 /* ---------- Fonts ---------- */
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap");
+/* Self-hosted Geist (no Google Fonts request). `shared-docs init` writes _jt-fonts.css and fonts/ beside this file. */
+@import "./_jt-fonts.css";
 
 /* ---------- Light (default) ---------- */
 :root {
