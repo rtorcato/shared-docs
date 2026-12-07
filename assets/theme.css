@@ -120,12 +120,22 @@ body,
 	background: transparent;
 }
 .jt-sidebar-section > .menu__list-item-collapsible .menu__link {
-	font-size: 11px;
-	font-weight: 600;
-	letter-spacing: 0.09em;
-	text-transform: uppercase;
-	color: var(--jt-muted);
+	font-size: 15px;
+	font-weight: 650;
+	letter-spacing: normal;
+	text-transform: none;
+	color: var(--jt-heading);
 	background: transparent;
+	box-shadow: none;
+}
+/* Section titles never show an active state, even when the current page sits
+   under them (DESIGN.md "Grouped sidebar"). */
+.jt-sidebar-section > .menu__list-item-collapsible .menu__link--active,
+[data-theme="light"] .jt-sidebar-section > .menu__list-item-collapsible .menu__link--active {
+	color: var(--jt-heading);
+	background: transparent;
+	box-shadow: none;
+	font-weight: 650;
 }
 .jt-sidebar-section > .menu__list-item-collapsible .menu__caret {
 	display: none;
@@ -160,13 +170,16 @@ body,
 	color: var(--jt-heading);
 }
 .menu__list-item-collapsible .menu__link {
+	font-size: 14px;
 	font-weight: 600;
 	color: var(--jt-heading);
 	background: transparent;
 }
+/* Collapsible parent of the current page: accent text only, no fill, no bar. */
 .menu__list-item-collapsible .menu__link--active {
 	color: var(--jt-accent);
 	background: transparent;
+	box-shadow: none;
 }
 .menu__list-item-collapsible:hover {
 	background: var(--jt-surface2);
