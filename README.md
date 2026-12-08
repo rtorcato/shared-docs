@@ -233,7 +233,7 @@ import { footerAbout, versionChip } from '@rtorcato/shared-docs'
 - `:::info` and `:::note` use the accent. Every admonition gets the same shape.
 - Line numbers are dimmed, and highlighted lines get the soft accent with a left
   bar.
-- `jt-sidebar-section` labels and the active link's accent bar.
+- `jt-sidebar-section` labels and the active link's accent text and fill (no bar).
 - The footer's `jt-footer-about` and `jt-footer-projects` columns.
 
 **Contrast.** Accent text on `--jt-accent-soft` misses 4.5:1 for every site's

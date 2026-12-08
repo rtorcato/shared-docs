@@ -156,14 +156,12 @@ body,
 	background: var(--jt-surface2);
 	color: var(--jt-heading);
 }
-/* Active link: accent text, soft fill and a 2px accent bar on the left edge
+/* Active link: accent text, soft fill and weight 600, with no edge bar
    (DESIGN.md "Docs page" §6). Every site's light accent misses 4.5:1 on the
-   soft fill, so light mode uses --jt-heading for the text; the bar keeps the
-   accent. */
+   soft fill, so light mode uses --jt-heading for the text. */
 .menu__link--active:not(.menu__link--sublist) {
 	color: var(--jt-accent);
 	background: var(--jt-accent-soft);
-	box-shadow: inset 2px 0 0 var(--jt-accent);
 	font-weight: 600;
 }
 [data-theme="light"] .menu__link--active:not(.menu__link--sublist) {

@@ -36,12 +36,12 @@ section moves there.
 
 ### Navigation highlights
 
-- **Only the current item is highlighted.** Accent text, soft fill and the
-  edge bar go on the one link the user is on.
+- **Only the current item is highlighted.** Accent text, soft fill and
+  weight 600 go on the one link the user is on. No edge bar.
 - **Containers never highlight.** Section titles, sub-groups and headings get
-  no bar, fill or accent, even when the current item sits under them.
+  no fill or accent, even when the current item sits under them.
 - **An expandable parent of the current item** may take accent text only, so
-  the path is visible, but no fill and no bar.
+  the path is visible, but no fill.
 - **Hover and focus are not "active".** Hover is a subtle fill; focus is the
   visible focus ring. Neither uses the active styling.
 
@@ -387,9 +387,9 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    (14px). Section titles and sub-groups never show an active state: no
    bar, no fill, no accent colour, even when the current page sits under
    them. A collapsible parent of the current page (e.g. "API Reference") gets
-   accent text only, with no fill and no bar. Only the current page link gets
-   the highlight. The active link gets the accent text, the soft fill and a 2px accent
-   bar on its left edge. Each site names its own sections; the overview page
+   accent text only, with no fill. Only the current page link gets
+   the highlight. The active link gets accent text, a soft fill and weight 600, with no
+   edge bar. Each site names its own sections; the overview page
    uses Start here / Reference / Project.
 7. **Navbar.** After `Docs`, a site may show `API` and `Changelog` (still at
    most two sections, per the navbar standard). On the right: a version chip

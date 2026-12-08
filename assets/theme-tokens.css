@@ -58,8 +58,8 @@
 
 /* ---------- Dark ---------- */
 html[data-theme="dark"] {
-	--ifm-color-primary: #25c2a0;
-
+	/* No --ifm-color-primary here: the site declares its dark accent. A teal
+	   default at this specificity beat a site's plain [data-theme="dark"]. */
 	--ifm-background-color: #0a0e16;
 	--ifm-background-surface-color: #111824;
 	--ifm-navbar-background-color: #0a0e16;

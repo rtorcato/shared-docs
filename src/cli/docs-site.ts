@@ -338,7 +338,7 @@ function customCss(accent: { light: string; dark: string }): string {
 \t--jt-accent: ${accent.light};
 }
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
 \t--ifm-color-primary: ${accent.dark};
 \t--jt-accent: ${accent.dark};
 }
