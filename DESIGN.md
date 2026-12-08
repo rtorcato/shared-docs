@@ -388,8 +388,8 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    bar, no fill, no accent colour, even when the current page sits under
    them. A collapsible parent of the current page (e.g. "API Reference") gets
    accent text only, with no fill. Only the current page link gets
-   the highlight. The active link gets the accent text, the soft fill and a 2px accent
-   bar on its left edge. Each site names its own sections; the overview page
+   the highlight. The active link gets accent text, a soft fill and weight 600, with no
+   edge bar. Each site names its own sections; the overview page
    uses Start here / Reference / Project.
 7. **Navbar.** After `Docs`, a site may show `API` and `Changelog` (still at
    most two sections, per the navbar standard). On the right: a version chip
