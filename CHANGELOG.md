@@ -1,5 +1,11 @@
 # @rtorcato/shared-docs
 
+## 1.21.3
+
+### Patch Changes
+
+- 24d17ba: Thin, token-coloured scrollbars in `assets/theme.css` for the page, sidebar, table of contents, code blocks and panels (`scrollbar-width: thin`, `--jt-border` thumb, `--jt-muted` on hover, `::-webkit-scrollbar` fallback for Safari).
+
 ## 1.21.2
 
 ### Patch Changes
