@@ -535,3 +535,74 @@ html[data-theme="dark"] .footer__copyright {
 .footer__link-item:hover {
 	color: var(--jt-accent) !important;
 }
+
+/* ---------- Scrollbars ----------
+   Thin, token-coloured, native-only bars. When macOS always shows scroll bars
+   (a mouse is connected, or Show scroll bars is "Always"), Safari and Chrome
+   otherwise draw a wide bar with a solid track. Scope: the page, sidebar, TOC,
+   code blocks and panels. Never hides a bar on content that scrolls. */
+html,
+.theme-doc-sidebar-container > div:first-child,
+.table-of-contents,
+pre,
+.theme-code-block,
+div[class*="codeBlockContent"],
+.table-wrapper,
+.menu {
+	scrollbar-width: thin;
+	scrollbar-color: var(--jt-border) transparent;
+}
+html:hover,
+.theme-doc-sidebar-container > div:first-child:hover,
+.table-of-contents:hover,
+pre:hover,
+.theme-code-block:hover,
+div[class*="codeBlockContent"]:hover,
+.table-wrapper:hover,
+.menu:hover {
+	scrollbar-color: var(--jt-muted) transparent;
+}
+/* Safari fallback (Chrome and Firefox use the standard properties above). */
+html::-webkit-scrollbar,
+.theme-doc-sidebar-container > div:first-child::-webkit-scrollbar,
+.table-of-contents::-webkit-scrollbar,
+pre::-webkit-scrollbar,
+.theme-code-block::-webkit-scrollbar,
+div[class*="codeBlockContent"]::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar,
+.menu::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+	background: transparent;
+}
+html::-webkit-scrollbar-track,
+.theme-doc-sidebar-container > div:first-child::-webkit-scrollbar-track,
+.table-of-contents::-webkit-scrollbar-track,
+pre::-webkit-scrollbar-track,
+.theme-code-block::-webkit-scrollbar-track,
+div[class*="codeBlockContent"]::-webkit-scrollbar-track,
+.table-wrapper::-webkit-scrollbar-track,
+.menu::-webkit-scrollbar-track {
+	background: transparent;
+}
+html::-webkit-scrollbar-thumb,
+.theme-doc-sidebar-container > div:first-child::-webkit-scrollbar-thumb,
+.table-of-contents::-webkit-scrollbar-thumb,
+pre::-webkit-scrollbar-thumb,
+.theme-code-block::-webkit-scrollbar-thumb,
+div[class*="codeBlockContent"]::-webkit-scrollbar-thumb,
+.table-wrapper::-webkit-scrollbar-thumb,
+.menu::-webkit-scrollbar-thumb {
+	background: var(--jt-border);
+	border-radius: 4px;
+}
+html::-webkit-scrollbar-thumb:hover,
+.theme-doc-sidebar-container > div:first-child::-webkit-scrollbar-thumb:hover,
+.table-of-contents::-webkit-scrollbar-thumb:hover,
+pre::-webkit-scrollbar-thumb:hover,
+.theme-code-block::-webkit-scrollbar-thumb:hover,
+div[class*="codeBlockContent"]::-webkit-scrollbar-thumb:hover,
+.table-wrapper::-webkit-scrollbar-thumb:hover,
+.menu::-webkit-scrollbar-thumb:hover {
+	background: var(--jt-muted);
+}
