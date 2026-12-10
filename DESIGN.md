@@ -19,6 +19,14 @@ before the design is signed off. The sections below give the docs-theme
 details. If a project-wide `design-guidelines` repo ever exists, this
 section moves there.
 
+### Colour and fills
+
+- **No gradients on controls.** Buttons, badges, labels, nav counts, avatars
+  and progress bars use solid fills. A soft fade under a chart line and a
+  faint page glow are fine.
+- **No default AI palette.** Don't use cream with terracotta or coral unless
+  rtorcato asks for it. Each site uses its own accent.
+
 ### Type hierarchy
 
 - **A title is never smaller than what it titles.** A section title is at
@@ -332,7 +340,20 @@ glow.
   or third-party logo.
 - No new colour tokens. The tile uses the site's existing primary.
 - Changing a site's accent means changing its `custom.css`, its three SVGs and
-  `src/family.ts` together.
+  `src/family.ts` together, plus a torcato.dev issue: torcato.dev hardcodes
+  each product's glyph and accent in `scripts/build.mjs` (`ICONS`).
+- **The product repo owns its colour.** A product's accent comes from its own
+  repo (`favicon.svg`, logo SVGs, `apps/docs/src/css/custom.css`, DESIGN.md).
+  Before you call a hue free, grep every sibling's `custom.css` and
+  `favicon.svg`, not just `src/family.ts`. On 2026-11-30 a "free" cyan was
+  already pentest's live accent while `family.ts` listed pentest as red. Grey
+  is a valid pick.
+- **Wrap `ThemedImage`.** Docusaurus gives the visible img `display: initial`
+  with a selector that beats a CSS-module class, so a layout class on
+  `ThemedImage` silently loses. Put the image in a flex div (cf-common's
+  `.heroMarkWrap`). Infima's `.navbar__logo` box is 2rem tall, so shrink the
+  box along with the img. (Hero marks rendered beside the wordmark on
+  api-common, browser-common and db-common in Oct 2026.)
 - `alt` / `aria-label` is the package name. In the hero the mark is decorative
   next to the wordmark, so use `alt=""`.
 
