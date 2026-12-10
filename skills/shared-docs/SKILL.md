@@ -39,6 +39,12 @@ Install: `pnpm add -D @rtorcato/shared-docs`
 5. **`copyright()` is evaluated at call time**, stamping the current year. Call it in
    the config, don't cache the string across a long-running process.
 
+6. **Mockups never go in git.** They're hosted outside the repo. A repo doesn't
+   commit mockup images or link to them, except the sign-off links DESIGN.md
+   already uses. The other design rules (solid-fill controls, no default AI
+   palette, wrapping `ThemedImage`, each product owning its colour) are in
+   DESIGN.md.
+
 ## API — root export (`@rtorcato/shared-docs`)
 
 | Export | Signature | Use |
