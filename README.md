@@ -280,6 +280,25 @@ const sidebars: SidebarsConfig = {
 The sidebar scroll container also clips horizontal overflow, so a wide custom row
 cannot add a horizontal scrollbar.
 
+### Docs-site structure rules
+
+Every site follows these, and `doctor` warns when one drifts (#231):
+
+1. **CLI.** A repo that ships a command (a package `bin`, or skill scripts run as a
+   command) has a docs page labelled **CLI** (`sidebar_label: CLI`). It sits in Get
+   started right after Install and lists every command and flag, each with a one-line
+   description and an example. The homepage "Or use the CLI" block links to it. Use a
+   top-level **CLI** section only when the commands need more than one page, for
+   example one page per command.
+2. **Review.** A repo with a review page has a top-level **Review** sidebar section
+   between Skills and Guides. The page shows a screenshot of the review UI and links
+   the live demo if there is one; the skill pages that produce it link to it.
+3. **Labels name the thing** ("CLI", "Review"), not a sentence ("The design-ai command").
+
+`init` writes a `cli.md` stub and the homepage link when `package.json` has a `bin`.
+`doctor` warns when a `bin` exists but no doc is labelled CLI, when a `review*.md`
+page is not in a Review section, and when a review page has no image.
+
 ## CLI
 
 `shared-docs` scaffolds a Docusaurus docs site wired to this package. It has no

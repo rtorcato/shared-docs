@@ -396,6 +396,45 @@ function docsPackageJson(meta: SiteMeta, typedoc: boolean): string {
 	return `${JSON.stringify(pkg, null, 2)}\n`
 }
 
+/** Command names a package ships: `bin` as a string is the unscoped package name; as an object, its keys. */
+export function binCommands(pkg: Pkg): string[] {
+	const bin = pkg?.bin
+	if (typeof bin === 'string')
+		return [String(pkg?.name ?? '').replace(/^@[^/]+\//, '')].filter(Boolean)
+	if (bin && typeof bin === 'object') return Object.keys(bin)
+	return []
+}
+
+/** Docs page for the package's commands (#231): sidebar label "CLI", in Get started right after the intro. */
+const cliDoc = (meta: SiteMeta, commands: string[]): string => `---
+title: CLI
+sidebar_label: CLI
+sidebar_position: 1
+---
+
+# CLI
+
+${commands.map((c) => `\`${c}\``).join(', ')} ships with \`${meta.pkgName}\`.
+
+List every command and flag below, each with a one-line description and an example.
+
+${commands
+	.map(
+		(c) => `## \`${c}\`
+
+One line on what \`${c}\` does.
+
+| Flag | Description |
+| --- | --- |
+| \`--help\` | Print usage. |
+
+\`\`\`sh
+npx ${c} --help
+\`\`\`
+`
+	)
+	.join('\n')}`
+
 const introDoc = (meta: SiteMeta): string => `---
 title: ${meta.title}
 slug: /
@@ -468,11 +507,17 @@ export function docsWorkflow(meta: SiteMeta, site: DocsSettings): string | null 
 
 // routeBasePath is '/docs', so without a page of its own the site root — and the
 // navbar logo — would 404. Tabs/no semicolons to match the Biome preset.
-function homePage(meta: SiteMeta, install: string | null): string {
+function homePage(meta: SiteMeta, install: string | null, hasCli = false): string {
 	const installBlock = install
 		? `\t\t\t\t<pre className={styles.install}>
 \t\t\t\t\t<code>{${jsString(install)}}</code>
 \t\t\t\t</pre>
+`
+		: ''
+	const cliLink = hasCli
+		? `\t\t\t\t<p>
+\t\t\t\t\tOr use the CLI: <Link to="/docs/cli">see every command</Link>
+\t\t\t\t</p>
 `
 		: ''
 	return `import Link from '@docusaurus/Link'
@@ -493,7 +538,7 @@ export default function Home() {
 \t\t\t<header className={styles.hero}>
 \t\t\t\t<h1 className={styles.title}>{${jsString(meta.title)}}</h1>
 \t\t\t\t<p className={styles.tagline}>{${jsString(meta.tagline)}}</p>
-${installBlock}\t\t\t\t<Link className="button button--primary button--lg" to="/docs">
+${installBlock}${cliLink}\t\t\t\t<Link className="button button--primary button--lg" to="/docs">
 \t\t\t\t\tGet started
 \t\t\t\t</Link>
 \t\t\t</header>
@@ -739,6 +784,7 @@ export async function generateDocsSite(
 
 	const ghUrl = `https://github.com/${meta.owner}/${meta.repo}`
 	const install = typeof pkg?.name === 'string' && pkg.private !== true ? `npm i ${pkg.name}` : null
+	const commands = binCommands(pkg)
 	const files: Array<[string, string]> = [
 		[`${DOCS_APP}/package.json`, docsPackageJson(meta, modules.length > 0)],
 		[
@@ -748,12 +794,13 @@ export async function generateDocsSite(
 		[`${DOCS_APP}/sidebars.ts`, SIDEBARS],
 		[`${DOCS_APP}/tsconfig.json`, TSCONFIG],
 		[`${DOCS_APP}/src/css/custom.css`, customCss(accent)],
-		[`${DOCS_APP}/src/pages/index.tsx`, homePage(meta, install)],
+		[`${DOCS_APP}/src/pages/index.tsx`, homePage(meta, install, commands.length > 0)],
 		[`${DOCS_APP}/src/pages/index.module.css`, HOME_CSS],
 		[`${DOCS_APP}/src/theme/Navbar/MobileSidebar/PrimaryMenu/index.tsx`, mobilePrimaryMenu(ghUrl)],
 		[`${DOCS_APP}/src/theme/Navbar/MobileSidebar/SecondaryMenu/index.tsx`, MOBILE_SECONDARY_MENU],
 		[`${DOCS_APP}/docs/intro.md`, introDoc(meta)],
 	]
+	if (commands.length) files.push([`${DOCS_APP}/docs/cli.md`, cliDoc(meta, commands)])
 	const workflow = docsWorkflow(meta, site)
 	if (workflow) files.push(['.github/workflows/docs.yml', workflow])
 	files.push([
