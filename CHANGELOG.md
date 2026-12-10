@@ -1,5 +1,11 @@
 # @rtorcato/shared-docs
 
+## 1.22.0
+
+### Minor Changes
+
+- 3b201f8: `init` scaffolds a CLI docs page and homepage link when the package has a `bin`; `doctor` warns when a CLI page is missing, a review page is outside a Review sidebar section, or a review page has no image. The docs-site structure rules are in the README.
+
 ## 1.21.3
 
 ### Patch Changes
