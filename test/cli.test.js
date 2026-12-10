@@ -1,7 +1,7 @@
 // End-to-end: run the built CLI against a throwaway repo.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -107,7 +107,7 @@ test('init self-hosts Geist: fonts are written and nothing loads from Google Fon
 	assert.ok(existsSync(join(css, 'fonts/GeistMono-600.woff2')))
 })
 
-test('init --update leaves a Changesets repo\'s sync-changelog.mjs alone (#207)', () => {
+test("init --update leaves a Changesets repo's sync-changelog.mjs alone (#207)", () => {
 	const dir = repo()
 	run(dir, 'init')
 	mkdirSync(join(dir, '.changeset'))
@@ -174,4 +174,43 @@ test('init reads config.docs from .repo-tooling.json; flags override; doctor fol
 	run(none, 'init', '--deploy', 'none')
 	assert.throws(() => readFileSync(join(none, '.github/workflows/docs.yml')))
 	assert.equal(run(repo(), 'init', '--deploy', 'bogus').status, 1)
+})
+
+test('init scaffolds cli.md and a homepage link only when the package has a bin (#231)', () => {
+	const none = repo()
+	run(none, 'init')
+	assert.ok(!existsSync(join(none, 'apps/docs/docs/cli.md')))
+	const dir = mkdtempSync(join(tmpdir(), 'shared-docs-'))
+	writeFileSync(
+		join(dir, 'package.json'),
+		JSON.stringify({ name: '@rtorcato/x-ai', description: 'x', bin: { 'x-ai': './cli.js' } })
+	)
+	run(dir, 'init')
+	const cli = readFileSync(join(dir, 'apps/docs/docs/cli.md'), 'utf8')
+	assert.match(cli, /sidebar_label: CLI/)
+	assert.match(cli, /## `x-ai`/)
+	assert.match(readFileSync(join(dir, 'apps/docs/src/pages/index.tsx'), 'utf8'), /to="\/docs\/cli"/)
+	const checks = JSON.parse(run(dir, 'doctor', '--json').stdout).checks
+	assert.equal(checks.find((c) => c.check.includes('labelled CLI')).status, 'ok')
+	rmSync(join(dir, 'apps/docs/docs/cli.md'))
+	const warn = JSON.parse(run(dir, 'doctor', '--json').stdout).checks.find((c) =>
+		c.check.includes('labelled CLI')
+	)
+	assert.equal(warn.status, 'warn')
+	assert.equal(run(dir, 'doctor', '--json').status, 0)
+})
+
+test('doctor warns on a review page outside a Review section or without an image (#231)', () => {
+	const dir = repo()
+	run(dir, 'init')
+	writeFileSync(join(dir, 'apps/docs/docs/review.md'), '# Review\n\nNo picture.\n')
+	const find = (n) =>
+		JSON.parse(run(dir, 'doctor', '--json').stdout).checks.find((c) => c.check.endsWith(n))
+	assert.equal(find('review.md is in a Review section').status, 'warn')
+	assert.equal(find('review.md has an image').status, 'warn')
+	writeFileSync(join(dir, 'apps/docs/docs/review.md'), '# Review\n\n![UI](/img/review.png)\n')
+	const sb = join(dir, 'apps/docs/sidebars.ts')
+	writeFileSync(sb, `${readFileSync(sb, 'utf8')}\n// { type: 'category', label: 'Review' }\n`)
+	assert.equal(find('review.md has an image').status, 'ok')
+	assert.equal(find('review.md is in a Review section').status, 'ok')
 })

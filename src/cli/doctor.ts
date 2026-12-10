@@ -1,8 +1,9 @@
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { DOCS_ASSETS } from './brand.js'
 import {
 	ASSETS,
+	binCommands,
 	DOCS_APP,
 	inferSiteMeta,
 	REPO_TOOLING_REF,
@@ -205,6 +206,78 @@ export async function doctor(
 						}
 			)
 		}
+	}
+	out.push(...(await sidebarChecks(dir, pkg)))
+	return out
+}
+
+const SKIP_DIRS = new Set(['node_modules', 'api', 'build', '.docusaurus'])
+
+async function markdownFiles(dir: string): Promise<string[]> {
+	const out: string[] = []
+	for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+		const full = path.join(dir, e.name)
+		if (e.isDirectory()) {
+			if (!SKIP_DIRS.has(e.name)) out.push(...(await markdownFiles(full)))
+		} else if (/\.mdx?$/.test(e.name)) out.push(full)
+	}
+	return out
+}
+
+/** Sidebar structure rules for CLI and Review pages (#231). Warns only; never fails. */
+async function sidebarChecks(dir: string, pkg: Record<string, unknown> | null): Promise<Check[]> {
+	const out: Check[] = []
+	const docs = path.join(dir, DOCS_APP, 'docs')
+	const files = await markdownFiles(docs)
+	const sidebars = (await exists(path.join(dir, DOCS_APP, 'sidebars.ts')))
+		? await read(path.join(dir, DOCS_APP, 'sidebars.ts'))
+		: ''
+	const labelled = (text: string, label: string) =>
+		new RegExp(`^\\s*sidebar_label:\\s*["']?${label}["']?\\s*$`, 'mi').test(text)
+
+	if (binCommands(pkg).length) {
+		const check = 'a docs page is labelled CLI in the sidebar'
+		let has = /label:\s*['"]CLI['"]/.test(sidebars)
+		for (const f of files) if (!has && labelled(await read(f), 'CLI')) has = true
+		out.push(
+			has
+				? { check, status: 'ok' }
+				: {
+						check,
+						status: 'warn',
+						detail: `package.json has a bin but no doc has sidebar_label: CLI — add ${DOCS_APP}/docs/cli.md (\`shared-docs init\` writes a stub)`,
+					}
+		)
+	}
+
+	const hasReviewSection = /label:\s*['"]Review['"]/.test(sidebars)
+	for (const f of files.filter((f) => /^review/i.test(path.basename(f)))) {
+		const rel = path.relative(dir, f)
+		const text = await read(f)
+		let inSection = hasReviewSection || labelled(text, 'Review')
+		const cat = path.join(path.dirname(f), '_category_.json')
+		if (!inSection && (await exists(cat)))
+			inSection = /"label"\s*:\s*"Review"/.test(await read(cat))
+		out.push(
+			inSection
+				? { check: `${rel} is in a Review section`, status: 'ok' }
+				: {
+						check: `${rel} is in a Review section`,
+						status: 'warn',
+						detail:
+							'put review pages in a top-level Review sidebar section, between Skills and Guides',
+					}
+		)
+		const image = /!\[[^\]]*\]\(|<img\b|\.(png|jpe?g|webp|gif|svg|avif)\b/i.test(text)
+		out.push(
+			image
+				? { check: `${rel} has an image`, status: 'ok' }
+				: {
+						check: `${rel} has an image`,
+						status: 'warn',
+						detail: 'a review page shows a screenshot of the review UI',
+					}
+		)
 	}
 	return out
 }
