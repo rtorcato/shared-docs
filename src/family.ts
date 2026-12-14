@@ -18,6 +18,13 @@ export type FamilyMember = {
 	group?: 'ai'
 	/** A few words for the `<AiSkills>` card, where the full tagline is too long. */
 	short?: string
+	/** Set on repos that haven't reached v1: no docs site and nothing published yet. Cards show it beside `dest`. */
+	status?: 'pre-v1'
+	/**
+	 * Light-mode title colour, for an accent whose usual 55% mix with black is under
+	 * 4.5:1 on white (py-common's yellow). Omit it and cards derive the mix from `accent`.
+	 */
+	lightAccent?: string
 }
 
 /** Short nav/footer label, derived from the package name — no redundant field. */
@@ -82,6 +89,49 @@ export const FAMILY: FamilyMember[] = [
 		href: 'https://docs.torcato.dev/supabase-common/',
 		dest: 'Docs',
 		accent: '#3ecf8e',
+	},
+	{
+		name: '@rtorcato/android-common',
+		tagline: 'Jetpack Compose and Kotlin helpers for building native Android apps quicker.',
+		href: 'https://github.com/rtorcato/android-common',
+		dest: 'GitHub',
+		accent: '#5fd35a',
+		status: 'pre-v1',
+	},
+	{
+		name: '@rtorcato/ai-common',
+		tagline:
+			'TypeScript building blocks for AI apps: providers, streaming, tool calls and cost tracking.',
+		href: 'https://github.com/rtorcato/ai-common',
+		dest: 'GitHub',
+		accent: '#e9a5e1',
+		status: 'pre-v1',
+	},
+	{
+		name: '@rtorcato/py-common',
+		tagline: 'Python helpers for building CLIs and AI media tools quicker.',
+		href: 'https://github.com/rtorcato/py-common',
+		dest: 'GitHub',
+		accent: '#fde047',
+		// The 55% mix of this yellow is 4.2:1 on white; 45% (#726520) is 5.8:1.
+		lightAccent: '#726520',
+		status: 'pre-v1',
+	},
+	{
+		name: '@rtorcato/go-common',
+		tagline: 'Go packages for building CLIs and services quicker.',
+		href: 'https://github.com/rtorcato/go-common',
+		dest: 'GitHub',
+		accent: '#38bdf8',
+		status: 'pre-v1',
+	},
+	{
+		name: '@rtorcato/rust-common',
+		tagline: 'Rust crates for building CLIs and services quicker.',
+		href: 'https://github.com/rtorcato/rust-common',
+		dest: 'GitHub',
+		accent: '#f97316',
+		status: 'pre-v1',
 	},
 	{
 		name: '@rtorcato/repo-tooling',

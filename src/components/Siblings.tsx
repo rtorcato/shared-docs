@@ -26,11 +26,19 @@ export default function Siblings({ self }: SiblingsProps): ReactElement {
 						key={s.name}
 						href={s.href}
 						className={styles.card}
-						style={{ '--sibling-accent': s.accent } as CSSProperties}
+						style={
+							{
+								'--sibling-accent': s.accent,
+								...(s.lightAccent && { '--sibling-accent-light': s.lightAccent }),
+							} as CSSProperties
+						}
 					>
 						<div className={styles.cardHead}>
 							<div className={styles.cardName}>{s.name}</div>
-							<div className={styles.cardCount}>{s.dest} ↗</div>
+							<div className={styles.cardCount}>
+								{s.status && `${s.status} · `}
+								{s.dest} ↗
+							</div>
 						</div>
 						<p className={styles.cardDesc}>{s.tagline}</p>
 					</Link>

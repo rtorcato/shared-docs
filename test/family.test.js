@@ -65,6 +65,12 @@ test('every FamilyMember is well formed', () => {
 			`${at}: dest "${m.dest}" disagrees with href ${m.href}`
 		)
 		assert.match(m.accent, /^#[0-9a-f]{6}$/i, `${at}: accent must be a 6-digit hex`)
+		if (m.lightAccent !== undefined)
+			assert.match(m.lightAccent, /^#[0-9a-f]{6}$/i, `${at}: lightAccent must be a 6-digit hex`)
+		if (m.status !== undefined) {
+			assert.equal(m.status, 'pre-v1', `${at}: status is "${m.status}"`)
+			assert.equal(m.dest, 'GitHub', `${at}: a pre-v1 member has no docs site to link`)
+		}
 	}
 	// ponytail: shape only — no network. #7 was about hrefs going dead, but
 	// fetching ten URLs makes CI fail on someone else's outage. Add a scheduled
@@ -113,4 +119,32 @@ test('aiSkills() is the group: ai entries, in FAMILY order, each with a short ta
 test('every aiSkills() entry has a bundled icon', async () => {
 	const { AI_ICONS } = await import('../dist/components/aiIcons.js')
 	for (const m of aiSkills()) assert.match(AI_ICONS[m.name] ?? '', /^<svg /, `${m.name}: no icon`)
+})
+
+// WCAG 2.x relative luminance and contrast, for the light-mode card title.
+const channels = (hex) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+const luminance = (rgb) => {
+	const [r, g, b] = rgb.map((c) => {
+		const s = c / 255
+		return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+	})
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+const contrastOnWhite = (rgb) => 1.05 / (luminance(rgb) + 0.05)
+
+test('every light-mode sibling card title reaches AA (4.5:1) on white', () => {
+	// Siblings.module.css: lightAccent if set, else the accent mixed 55% with black.
+	for (const m of FAMILY) {
+		const rgb = m.lightAccent ? channels(m.lightAccent) : channels(m.accent).map((c) => c * 0.55)
+		const ratio = contrastOnWhite(rgb)
+		assert.ok(ratio >= 4.5, `${m.name}: light title is ${ratio.toFixed(2)}:1; set lightAccent`)
+	}
+})
+
+test('the pre-v1 members are the five new -common repos, listed with the libraries', () => {
+	const pre = FAMILY.filter((m) => m.status === 'pre-v1').map(label)
+	assert.deepEqual(pre, ['android-common', 'ai-common', 'py-common', 'go-common', 'rust-common'])
+	const names = FAMILY.map(label)
+	assert.ok(names.indexOf('rust-common') < names.indexOf('repo-tooling'))
+	assert.ok(names.indexOf('android-common') > names.indexOf('supabase-common'))
 })

@@ -12,7 +12,7 @@ const esc = (s) =>
 
 const cards = FAMILY.map(
 	(m) => `      <a class="card" href="${esc(m.href)}">
-        <span class="dest">${esc(m.dest)}</span>
+        <span class="dest">${m.status ? `${esc(m.status)} · ` : ''}${esc(m.dest)}</span>
         <h2 style="color:${esc(m.accent)}">${esc(label(m))}</h2>
         <p>${esc(m.tagline)}</p>
       </a>`
@@ -167,7 +167,7 @@ const page404 = `<!doctype html>
     return \`<span class="tile" style="width:\${size}px;height:\${size}px;font-size:\${fontSize}px;background:\${p.accent};--a:\${p.accent}">\${ghMark}</span>\`
   }
   const card = (p) => {
-    const gh = pending.has(p.id)
+    const gh = pending.has(p.id) || p.dest === 'GitHub'
     return \`<a class="card\${gh ? ' gh' : ''}" style="--a:\${p.accent}" href="\${p.href}">
       <div class="top">\${tile(p, 34, 9)}<h3>\${p.id}</h3></div>
       <p>\${p.tag}</p>

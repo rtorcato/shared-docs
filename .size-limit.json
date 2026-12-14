@@ -2,7 +2,7 @@
   {
     "name": "@rtorcato/shared-docs",
     "path": "dist/index.js",
-    "limit": "1.75 kB"
+    "limit": "2.1 kB"
   },
   {
     "name": "@rtorcato/shared-docs/components/InstallTabs",
@@ -28,7 +28,7 @@
   {
     "name": "@rtorcato/shared-docs/components/Siblings",
     "path": "dist/components/Siblings.js",
-    "limit": "1.35 kB",
+    "limit": "1.75 kB",
     "ignore": [
       "react",
       "react-dom",
@@ -52,7 +52,7 @@
   {
     "name": "@rtorcato/shared-docs/components/AiSkills",
     "path": "dist/components/AiSkills.js",
-    "limit": "2.2 kB",
+    "limit": "2.5 kB",
     "ignore": [
       "react",
       "react-dom",
