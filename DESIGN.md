@@ -265,7 +265,7 @@ site's. It may be brightened for the dark card.
 | shared-docs | `book-open` | `#fb7185` | `#e11d48` |
 | design-ai | `pen-tool` | `#e4e4e7` | `#3f3f46` |
 | android-common | `tablet-smartphone` | `#5fd35a` | `#347432` |
-| ai-common | `sparkles` | `#e9a5e1` | `#805b7c` |
+| ai-common | `sparkles` | `#e9a5e1` | `#9d3f93` |
 | py-common | `flask-conical` | `#fde047` | `#726520` |
 | go-common | `squirrel` | `#38bdf8` | `#1f6888` |
 | rust-common | `cog` | `#f97316` | `#893f0c` |
@@ -280,8 +280,10 @@ site's. It may be brightened for the dark card.
 - android-common, ai-common, py-common, go-common and rust-common are pre-v1
   with no site yet (rtorcato signed off their marks on 2026-12-11). Their Light
   column is the light-mode sibling-card title: the accent mixed 55% with black,
-  except py-common, whose 55% mix is 4.2:1 on white. It mixes 45% instead
-  (`#726520`, 5.8:1), set as `lightAccent` in `src/family.ts`. Their sources
+  with two exceptions set as `lightAccent` in `src/family.ts`. py-common's 55%
+  mix is 4.2:1 on white, so it mixes 45% instead (`#726520`, 5.8:1).
+  ai-common's mix reads as grey mauve, so it uses a more saturated orchid
+  (`#9d3f93`, 5.89:1; signed off 2026-12-14). Their sources
   live on R2 under `brand-kit/pre-v1-brands/<repo>/`.
 - design-ai's `src/family.ts` accent is `#d4d4d8`, a step darker than its
   site's `#e4e4e7`, on purpose: light-mode sibling cards mix the accent 55% with
@@ -406,6 +408,9 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    (11px, bordered), and the Copy button moved into the bar. Line numbers sit
    at 55% of muted. A highlighted line gets `--jt-accent-soft` plus a 2px inset
    accent bar on the left. Blocks without a `title` look as they do now.
+   Light-mode code comments are `#4f5f53` in every block, over whatever the
+   Prism theme sets: `vsLight`'s green is about 4:1 on a highlighted line, below
+   AA.
 5. **Next-step cards.** The closing "Next: …" sentence becomes a two-column
    `NextSteps` grid of link cards: accent icon, 15px/650 title ending in `→`,
    13.5px muted line. The border turns `--jt-accent-border` on hover. The doc

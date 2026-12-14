@@ -311,6 +311,12 @@ pre[class*="language-"] code {
 	/* Base colour for anything Prism does not tokenise. */
 	color: var(--jt-text);
 }
+/* Light Prism themes' comment colours miss AA on a highlighted line (vsLight's
+   green is about 4:1), so replace them (DESIGN.md "Docs page" §4).
+   !important beats the inline colour Prism sets on each token. */
+[data-theme="light"] .theme-code-block .token.comment {
+	color: #4f5f53 !important;
+}
 div[class*="codeBlockTitle"] {
 	background: var(--jt-surface2) !important;
 	color: var(--jt-muted) !important;

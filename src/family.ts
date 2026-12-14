@@ -22,7 +22,8 @@ export type FamilyMember = {
 	status?: 'pre-v1'
 	/**
 	 * Light-mode title colour, for an accent whose usual 55% mix with black is under
-	 * 4.5:1 on white (py-common's yellow). Omit it and cards derive the mix from `accent`.
+	 * 4.5:1 on white (py-common's yellow) or loses its hue (ai-common's orchid).
+	 * Omit it and cards derive the mix from `accent`.
 	 */
 	lightAccent?: string
 }
@@ -105,6 +106,8 @@ export const FAMILY: FamilyMember[] = [
 		href: 'https://github.com/rtorcato/ai-common',
 		dest: 'GitHub',
 		accent: '#e9a5e1',
+		// The 55% mix (#805b7c) passes but reads as grey mauve; same orchid hue, more saturated.
+		lightAccent: '#9d3f93',
 		status: 'pre-v1',
 	},
 	{
