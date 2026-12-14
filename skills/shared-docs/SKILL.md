@@ -56,7 +56,7 @@ Install: `pnpm add -D @rtorcato/shared-docs`
 | `copyright` | `(builtWith?: string) => string` | footer line; defaults to `'Docusaurus'`, Fumadocs passes `copyright('Fumadocs')` |
 | `GITHUB_PROFILE` | `string` | `https://github.com/rtorcato` |
 | `aiSkills` | `() => FamilyMember[]` | the `group: 'ai'` entries, in `FAMILY` order — the -ai skill repos |
-| `FamilyMember` | `{ name, tagline, href, dest: 'Docs' \| 'GitHub', accent, group?, short? }` | type only; `group: 'ai'` and `short` (a one-line tagline) are set on the -ai skill repos |
+| `FamilyMember` | `{ name, tagline, href, dest: 'Docs' \| 'GitHub', accent, group?, short?, status?: 'pre-v1', lightAccent? }` | type only; `group: 'ai'` and `short` (a one-line tagline) are set on the -ai skill repos; `status: 'pre-v1'` on repos with no docs site or release yet (shown beside `dest`); `lightAccent` when the accent's 55% black mix misses AA on white |
 | `FamilyLink` | `{ label, href }` | type only |
 
 ```ts

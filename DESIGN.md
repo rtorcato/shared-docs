@@ -264,6 +264,11 @@ site's. It may be brightened for the dark card.
 | brand-kit | `palette` | `#a3e635` | `#4d7c0f` |
 | shared-docs | `book-open` | `#fb7185` | `#e11d48` |
 | design-ai | `pen-tool` | `#e4e4e7` | `#3f3f46` |
+| android-common | `tablet-smartphone` | `#5fd35a` | `#347432` |
+| ai-common | `sparkles` | `#e9a5e1` | `#805b7c` |
+| py-common | `flask-conical` | `#fde047` | `#726520` |
+| go-common | `squirrel` | `#38bdf8` | `#1f6888` |
+| rust-common | `cog` | `#f97316` | `#893f0c` |
 
 - api-common moves from braces to `plug` so js-common can have `{ }`.
 - supabase-common's `zap` is lucide's line bolt. Don't swap it for Supabase's
@@ -272,6 +277,12 @@ site's. It may be brightened for the dark card.
 - `src/family.ts` has the wrong hue for two sites today. react-common is
   indigo `#818cf8` there but its site is teal, and repo-tooling is cyan
   `#22d3ee` but its site is green. Change them to `#2dd4bf` and `#34d399`.
+- android-common, ai-common, py-common, go-common and rust-common are pre-v1
+  with no site yet (rtorcato signed off their marks on 2026-12-11). Their Light
+  column is the light-mode sibling-card title: the accent mixed 55% with black,
+  except py-common, whose 55% mix is 4.2:1 on white. It mixes 45% instead
+  (`#726520`, 5.8:1), set as `lightAccent` in `src/family.ts`. Their sources
+  live on R2 under `brand-kit/pre-v1-brands/<repo>/`.
 - design-ai's `src/family.ts` accent is `#d4d4d8`, a step darker than its
   site's `#e4e4e7`, on purpose: light-mode sibling cards mix the accent 55% with
   black for the title, and `#e4e4e7` only reaches 4.1:1 there (`#d4d4d8`: 4.6:1).

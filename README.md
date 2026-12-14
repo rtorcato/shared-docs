@@ -97,7 +97,9 @@ overrides the plugin's.
   year. Defaults to `'Docusaurus'`; a Fumadocs site passes `copyright('Fumadocs')`.
 - `GITHUB_PROFILE: string` — the `@rtorcato` GitHub profile URL.
 - `aiSkills(): FamilyMember[]` — the `group: 'ai'` entries, in `FAMILY` order.
-- `FamilyMember` — `{ name, tagline, href, dest, accent, group?, short? }`.
+- `FamilyMember` — `{ name, tagline, href, dest, accent, group?, short?, status?, lightAccent? }`.
+  `status: 'pre-v1'` marks a repo with no docs site or release yet; cards show it beside `dest`.
+  `lightAccent` overrides the light-mode card title when the accent's 55% mix with black misses AA on white.
 
 Two behaviours worth knowing, both intentional:
 

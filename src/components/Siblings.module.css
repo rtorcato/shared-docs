@@ -3,7 +3,8 @@
    site only renders <Siblings self="…" />. Themed via the design tokens
    (--jt-*) so it follows the site's colour mode; each card gets its project's
    family accent inline as --sibling-accent, which tints the title and the
-   hover/focus border (there is no accent stripe).
+   hover/focus border (there is no accent stripe). A member whose 55% mix
+   misses AA on white also sets --sibling-accent-light for light mode.
 
    Fallbacks are `light-dark(light, dark)` pairs lifted from repo-tooling's
    theme-tokens.css, per the boundary rule in CLAUDE.md. `color-scheme` is not
@@ -60,7 +61,7 @@
 .card:hover,
 .card:focus-visible {
 	border-color: light-dark(
-		color-mix(in srgb, var(--sibling-accent) 55%, #000),
+		var(--sibling-accent-light, color-mix(in srgb, var(--sibling-accent) 55%, #000)),
 		var(--sibling-accent)
 	);
 }
@@ -82,8 +83,12 @@
 	font-weight: 700;
 	font-size: 16px;
 	/* Raw accents are tuned for dark surfaces; 55% black brings the lightest
-	   (#a3e635, #f2cc60) to AA on white. The spec's 62% leaves them near 3.9:1. */
-	color: light-dark(color-mix(in srgb, var(--sibling-accent) 55%, #000), var(--sibling-accent));
+	   (#a3e635, #f2cc60) to AA on white. The spec's 62% leaves them near 3.9:1.
+	   Paler accents (py-common's #fde047) set --sibling-accent-light instead. */
+	color: light-dark(
+		var(--sibling-accent-light, color-mix(in srgb, var(--sibling-accent) 55%, #000)),
+		var(--sibling-accent)
+	);
 }
 .cardCount {
 	font-size: 12px;
