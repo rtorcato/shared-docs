@@ -94,7 +94,7 @@ Each is a **default** export on its own subpath.
 | Subpath | Props | Renders |
 |---|---|---|
 | `/components/Siblings` | `{ self: string }` | the "Sibling projects" card grid, excluding `self` |
-| `/components/InstallTabs` | `{ pkg: string }` | npm/pnpm/yarn/bun tabs with a copy button |
+| `/components/InstallTabs` | `{ pkg: string, ecosystem?, version?, module?, alias? }` | install tabs with a copy button: npm/pnpm/yarn/bun by default, or Gradle, Go, Python or Rust via `ecosystem` |
 | `/components/CommandBlock` | `{ commands: string[] }` | a stack of copyable command rows |
 | `/components/AiSkills` | `{ self: string }` (package or short name) | the "Part of the -ai skills" row: one card per `group: 'ai'` entry, the site's own card highlighted |
 | `/components/Pills` | `{ version, downloads?, license?, node?, format?, deps? }` | the meta-pill row under a docs page's lead: accent version pill, then `12.3k/month` downloads, licence, `Node >=22`, format, dependency count. Omit or pass `null` for `downloads` to hide that pill |
@@ -119,6 +119,29 @@ import NextSteps from '@rtorcato/shared-docs/components/NextSteps'
 <Pills version="1.21.0" downloads={downloads} license="MIT" node=">=22" format="ESM" deps={0} />
 <FeatureGrid><FeatureCard icon="book" title="Typed">Full types.</FeatureCard></FeatureGrid>
 <NextSteps items={[{ to: '/guide', title: 'Guide', description: 'Start here' }]} />
+```
+
+`InstallTabs` takes an `ecosystem` (default `'js'`, today's npm/pnpm/yarn/bun tabs,
+unchanged when the prop is unset):
+
+| `ecosystem` | Tabs | `pkg` is |
+|---|---|---|
+| `js` | npm, pnpm, yarn, bun | the npm name |
+| `gradle` | Kotlin DSL, Groovy, Version catalog (file tabs) | `group:artifact` |
+| `go` | `go get`, `go.mod` (file tab) | the package path |
+| `python` | uv, pip, poetry | the PyPI name |
+| `rust` | `cargo add`, `Cargo.toml` (file tab) | the crate name |
+
+File tabs show the file name above the body with a copy button, and no `$` prompt.
+`version` fills the file tabs (default `x.y.z`, a visible placeholder). Go takes
+`module` for the `go.mod` line when `pkg` is a sub-package; Gradle takes `alias`
+for the version-catalog entry (default: the artifact name).
+
+```tsx
+<InstallTabs ecosystem="gradle" pkg="dev.torcato.android:common" version="0.1.0" alias="android-common" />
+<InstallTabs ecosystem="go" pkg="github.com/rtorcato/go-common/env" module="github.com/rtorcato/go-common" version="0.1.0" />
+<InstallTabs ecosystem="python" pkg="py-common" />
+<InstallTabs ecosystem="rust" pkg="rc-env" version="0.1" />
 ```
 
 `InstallTabs` also exports a named `CopyIcon({ done })` — reuse it rather than

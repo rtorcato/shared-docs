@@ -1,21 +1,8 @@
 import { type ReactElement, useState } from 'react'
+import { catalogAlias, type Ecosystem, ECOSYSTEMS, npmTab } from './installTabsData.js'
 import styles from './InstallTabs.module.css'
 
-type Manager = {
-	id: string
-	cmd: (pkg: string) => string
-}
-
-// Named rather than reached for as MANAGERS[0], which `noUncheckedIndexedAccess`
-// widens to `Manager | undefined` — the fallback below has to be a real value.
-const NPM: Manager = { id: 'npm', cmd: (p) => `npm install ${p}` }
-
-const MANAGERS: Manager[] = [
-	NPM,
-	{ id: 'pnpm', cmd: (p) => `pnpm add ${p}` },
-	{ id: 'yarn', cmd: (p) => `yarn add ${p}` },
-	{ id: 'bun', cmd: (p) => `bun add ${p}` },
-]
+export type { Ecosystem }
 
 /** Copy / checkmark icon — shared with CommandBlock. */
 export function CopyIcon({ done }: { done: boolean }): ReactElement {
@@ -44,19 +31,61 @@ export function CopyIcon({ done }: { done: boolean }): ReactElement {
 	)
 }
 
-type InstallTabsProps = {
-	/** The package to install, e.g. "@rtorcato/cf-common". */
-	pkg: string
+function FileIcon(): ReactElement {
+	return (
+		<svg
+			width="13"
+			height="13"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth={2}
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden
+		>
+			<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+			<path d="M14 2v4a2 2 0 0 0 2 2h4" />
+		</svg>
+	)
 }
 
-export default function InstallTabs({ pkg }: InstallTabsProps): ReactElement {
-	const [active, setActive] = useState('npm')
+type InstallTabsProps = {
+	/**
+	 * The package to install: an npm name ("@rtorcato/cf-common"), a Gradle
+	 * `group:artifact`, a Go module path, a PyPI name or a crate name.
+	 */
+	pkg: string
+	/** Which ecosystem's tabs to show. Default `'js'`: npm / pnpm / yarn / bun. */
+	ecosystem?: Ecosystem
+	/**
+	 * Version written into the file tabs (Gradle, `go.mod`, `Cargo.toml`). Ignored by
+	 * `js` and `python`. Default `'x.y.z'`, a visible placeholder rather than a wrong number.
+	 */
+	version?: string
+	/** `go` only: the module path in the `go.mod` tab when `pkg` is a sub-package. Default `pkg`. */
+	module?: string
+	/** `gradle` only: the version-catalog alias. Default: the artifact name. */
+	alias?: string
+}
+
+export default function InstallTabs({
+	pkg,
+	ecosystem = 'js',
+	version = 'x.y.z',
+	module,
+	alias,
+}: InstallTabsProps): ReactElement {
+	const eco = ECOSYSTEMS[ecosystem] ?? ECOSYSTEMS.js
+	const tabs = eco.tabs({ pkg, version, module: module ?? pkg, alias: alias ?? catalogAlias(pkg) })
+	const first = tabs[0] ?? npmTab({ pkg, version, module: pkg, alias: pkg })
+	const [active, setActive] = useState(first.id)
 	const [copied, setCopied] = useState(false)
-	const cmd = (MANAGERS.find((m) => m.id === active) ?? NPM).cmd(pkg)
+	const tab = tabs.find((t) => t.id === active) ?? first
 
 	async function copy() {
 		try {
-			await navigator.clipboard.writeText(cmd)
+			await navigator.clipboard.writeText(tab.text)
 		} catch {
 			// Clipboard may be unavailable (e.g., insecure context) — ignore.
 		}
@@ -64,40 +93,59 @@ export default function InstallTabs({ pkg }: InstallTabsProps): ReactElement {
 		setTimeout(() => setCopied(false), 1300)
 	}
 
+	const copyButton = (
+		<button
+			type="button"
+			className={styles.copy}
+			onClick={copy}
+			aria-label={
+				copied ? 'Copied' : tab.kind === 'file' ? `Copy ${tab.file}` : 'Copy install command'
+			}
+			data-copied={copied}
+		>
+			<CopyIcon done={copied} />
+		</button>
+	)
+
 	return (
 		<div className={styles.wrap}>
-			<div className={styles.tabs} role="tablist" aria-label="Package manager">
-				{MANAGERS.map((m) => (
+			<div className={styles.tabs} role="tablist" aria-label={eco.label}>
+				{tabs.map((t) => (
 					<button
-						key={m.id}
+						key={t.id}
 						type="button"
 						role="tab"
-						aria-selected={active === m.id}
-						className={active === m.id ? styles.tabActive : styles.tab}
+						aria-selected={tab.id === t.id}
+						className={tab.id === t.id ? styles.tabActive : styles.tab}
 						onClick={() => {
-							setActive(m.id)
+							setActive(t.id)
 							setCopied(false)
 						}}
 					>
-						{m.id}
+						{t.label}
 					</button>
 				))}
 			</div>
-			<div className={styles.cmdRow}>
-				<span className={styles.prompt} aria-hidden>
-					$
-				</span>
-				<code className={styles.cmd}>{cmd}</code>
-				<button
-					type="button"
-					className={styles.copy}
-					onClick={copy}
-					aria-label={copied ? 'Copied' : 'Copy install command'}
-					data-copied={copied}
-				>
-					<CopyIcon done={copied} />
-				</button>
-			</div>
+			{tab.kind === 'file' ? (
+				<div className={styles.file}>
+					<div className={styles.fileHead}>
+						<FileIcon />
+						<span className={styles.fileName}>{tab.file}</span>
+						{copyButton}
+					</div>
+					<pre className={styles.fileBody}>
+						<code>{tab.text}</code>
+					</pre>
+				</div>
+			) : (
+				<div className={styles.cmdRow}>
+					<span className={styles.prompt} aria-hidden>
+						$
+					</span>
+					<code className={styles.cmd}>{tab.text}</code>
+					{copyButton}
+				</div>
+			)}
 		</div>
 	)
 }
