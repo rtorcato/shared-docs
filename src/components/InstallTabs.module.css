@@ -115,6 +115,49 @@
 	);
 }
 
+/* File tabs (Gradle files, go.mod, Cargo.toml): a file-name header with the copy
+   button on the right, then the file body — no `$` prompt, since it is not a
+   shell line. Same muted AA grey as .prompt for the name. */
+.file {
+	display: block;
+}
+.fileHead {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 14px 0 16px;
+	color: light-dark(#5f6b7a, #768397);
+}
+.fileName {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-family: var(--ifm-font-family-monospace, monospace);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+.fileBody {
+	margin: 0;
+	padding: 8px 16px 16px;
+	overflow-x: auto;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	font-family: var(--ifm-font-family-monospace, monospace);
+	font-size: 13.5px;
+	line-height: 1.75;
+	color: var(--ifm-pre-color, light-dark(#374253, #dfe5ee));
+}
+.fileBody code {
+	background: transparent;
+	border: none;
+	padding: 0;
+	font-size: inherit;
+	white-space: pre;
+}
+
 /* Phone. Four tabs at 32px of horizontal padding each is 240px+ of chrome
    before the labels, which crowds a 360px screen — tighten them, and let the
    strip scroll rather than squash if a manager is ever added. The command row
@@ -140,5 +183,11 @@
 	.copy {
 		width: 30px;
 		height: 30px;
+	}
+	.fileHead {
+		padding: 10px 10px 0 12px;
+	}
+	.fileBody {
+		padding: 8px 12px 14px;
 	}
 }

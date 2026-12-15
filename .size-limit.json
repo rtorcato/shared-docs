@@ -7,7 +7,7 @@
   {
     "name": "@rtorcato/shared-docs/components/InstallTabs",
     "path": "dist/components/InstallTabs.js",
-    "limit": "800 B",
+    "limit": "1.4 kB",
     "ignore": [
       "react",
       "react-dom",
