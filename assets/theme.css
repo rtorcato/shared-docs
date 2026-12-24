@@ -317,6 +317,13 @@ pre[class*="language-"] code {
 [data-theme="light"] .theme-code-block .token.comment {
 	color: #4f5f53 !important;
 }
+/* vsLight colours numbers, variables and diff insertions #098658, which is
+   4.24:1 on --jt-code-bg. This one also holds 4.5:1 on a highlighted line. */
+[data-theme="light"] .theme-code-block .token.number,
+[data-theme="light"] .theme-code-block .token.variable,
+[data-theme="light"] .theme-code-block .token.inserted {
+	color: #046c47 !important;
+}
 div[class*="codeBlockTitle"] {
 	background: var(--jt-surface2) !important;
 	color: var(--jt-muted) !important;
