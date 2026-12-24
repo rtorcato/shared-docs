@@ -410,7 +410,8 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    accent bar on the left. Blocks without a `title` look as they do now.
    Light-mode code comments are `#4f5f53` in every block, over whatever the
    Prism theme sets: `vsLight`'s green is about 4:1 on a highlighted line, below
-   AA.
+   AA. Numbers, variables and diff insertions are `#046c47` for the same reason
+   (`vsLight`'s `#098658` is 4.24:1 on the code background).
 5. **Next-step cards.** The closing "Next: …" sentence becomes a two-column
    `NextSteps` grid of link cards: accent icon, 15px/650 title ending in `→`,
    13.5px muted line. The border turns `--jt-accent-border` on hover. The doc
