@@ -54,6 +54,7 @@
 }
 
 .copy {
+	position: relative;
 	display: grid;
 	place-items: center;
 	flex: none;
@@ -68,6 +69,17 @@
 	transition:
 		border-color 0.15s,
 		color 0.15s;
+}
+/* The button is drawn smaller than a touch target, so an invisible 44px square
+   centred on it takes the taps, at either drawn size. */
+.copy::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 44px;
+	height: 44px;
+	transform: translate(-50%, -50%);
 }
 .copy:hover {
 	border-color: color-mix(in srgb, var(--ifm-color-primary) 40%, transparent);
