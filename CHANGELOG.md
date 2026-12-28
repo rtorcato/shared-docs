@@ -1,5 +1,12 @@
 # @rtorcato/shared-docs
 
+## 1.24.1
+
+### Patch Changes
+
+- 26d14b3: `CommandBlock` and `InstallTabs`: the copy button now takes taps over a 44px square. It looks the same as before.
+- cce25ae: `theme.css`: numbers, variables and diff insertions in light-mode code blocks are now `#046c47`. `vsLight`'s `#098658` failed AA contrast (4.24:1). Sites with their own `.token.number` / `.token.variable` override for this can remove it after updating `theme.css`.
+
 ## 1.24.0
 
 ### Minor Changes
