@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import { FAMILY } from '../dist/family.js'
 
 const cli = new URL('../dist/cli/index.js', import.meta.url).pathname
 const run = (dir, ...args) => spawnSync('node', [cli, ...args, '--dir', dir], { encoding: 'utf8' })
@@ -143,6 +144,20 @@ test('doctor skips the docs checks when apps/docs is absent', () => {
 		JSON.parse(r.stdout).checks.map((c) => c.status),
 		['warn']
 	)
+})
+
+test("init writes the family entry's lightAccent in light mode (#240)", () => {
+	const { accent, lightAccent } = FAMILY.find((m) => m.name === '@rtorcato/py-common')
+	const accents = (...args) => {
+		const dir = mkdtempSync(join(tmpdir(), 'shared-docs-'))
+		writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: '@rtorcato/py-common' }))
+		run(dir, 'init', ...args)
+		const css = readFileSync(join(dir, 'apps/docs/src/css/custom.css'), 'utf8')
+		return [...css.matchAll(/--jt-accent: (#\w+);/g)].map((m) => m[1])
+	}
+	assert.deepEqual(accents(), [lightAccent, accent])
+	// the flag still beats the entry
+	assert.deepEqual(accents('--accent', '#123456'), ['#123456', '#123456'])
 })
 
 test('a bad --accent is rejected', () => {
