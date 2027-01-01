@@ -756,7 +756,8 @@ export async function generateDocsSite(
 	const site = await resolveDocsSettings(dir, meta.owner, meta.repo, options)
 	const member = familyEntry(meta.pkgName)
 	const accent =
-		options.accent ?? (member ? { light: member.accent, dark: member.accent } : DEFAULT_ACCENT)
+		options.accent ??
+		(member ? { light: member.lightAccent ?? member.accent, dark: member.accent } : DEFAULT_ACCENT)
 	const modules = options.typedoc ? typedocModules(pkg) : []
 	const written: string[] = []
 
