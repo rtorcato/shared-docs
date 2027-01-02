@@ -485,6 +485,24 @@ article table td:nth-child(3) {
 article table td:nth-child(3) code {
 	color: var(--jt-muted);
 }
+/* Phones: a wide table scrolls inside its own box instead of widening the page.
+   `fit-content` keeps the border around the cells when a table is narrow. */
+@media (max-width: 720px) {
+	.markdown table,
+	.theme-doc-markdown table,
+	article table {
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--jt-border) transparent;
+	}
+	.markdown table td:first-child,
+	article table td:first-child {
+		white-space: normal;
+	}
+}
 
 /* ---------- Buttons ---------- */
 .button--primary {
