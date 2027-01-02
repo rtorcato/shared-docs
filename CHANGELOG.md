@@ -1,5 +1,15 @@
 # @rtorcato/shared-docs
 
+## 1.24.2
+
+### Patch Changes
+
+- 5c6fda4: `shared-docs init` now writes the family entry's `lightAccent` as the light-mode accent when it has one, so a pale accent no longer lands on white. An existing `custom.css` is never overwritten: a site already scaffolded has to edit its light accent by hand.
+- e59a9f3: `theme.css`: attribute names, class names and builtins in light-mode code blocks are now `#b80000`, `#1d6077` and `#005a9c`. The `vsLight` colours failed AA contrast on the code background or on highlighted lines. Sites pick this up by updating their copy of `theme.css`.
+- 5df4841: Short site names such as `py-common`, `go-common` and `js-common` are no longer cut off in the navbar at 390px.
+- dc6306a: The docs-page theme no longer draws the `⌘K` / `Ctrl K` search hint over the search icon at 996px and below.
+- 3288540: On screens 720px wide and under, a wide table now scrolls inside its own box instead of pushing the whole page sideways, and the first column wraps. A table narrower than the screen no longer stretches to full width there. Sites get the fix by refreshing their copy of `theme.css` with `shared-docs init --update`.
+
 ## 1.24.1
 
 ### Patch Changes
