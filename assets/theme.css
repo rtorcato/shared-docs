@@ -324,6 +324,17 @@ pre[class*="language-"] code {
 [data-theme="light"] .theme-code-block .token.inserted {
 	color: #046c47 !important;
 }
+/* vsLight's attribute names (#ff0000, 3.69:1), class names (#267f99, 4.23:1)
+   and builtins (#0070c1, 3.61:1 on a highlighted line) miss AA too. */
+[data-theme="light"] .theme-code-block .token.attr-name {
+	color: #b80000 !important;
+}
+[data-theme="light"] .theme-code-block .token.class-name {
+	color: #1d6077 !important;
+}
+[data-theme="light"] .theme-code-block .token.builtin {
+	color: #005a9c !important;
+}
 div[class*="codeBlockTitle"] {
 	background: var(--jt-surface2) !important;
 	color: var(--jt-muted) !important;
