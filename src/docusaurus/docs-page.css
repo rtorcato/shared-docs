@@ -93,31 +93,31 @@
 	display: none;
 }
 /* Only beside a real search input, and not where DocSearch draws its own keys. */
-[class*="navbarSearchContainer"]:has(input):not(:has(.DocSearch-Button)) .jt-search-kbd {
-	position: absolute;
-	top: 50%;
-	right: 10px;
-	display: inline-flex;
-	align-items: center;
-	height: 20px;
-	padding: 0 6px;
-	transform: translateY(-50%);
-	border: 1px solid var(--jt-border2);
-	border-radius: 5px;
-	background: var(--jt-surface);
-	font-family: "Geist Mono", var(--ifm-font-family-monospace);
-	font-size: 11px;
-	color: var(--jt-muted);
-	pointer-events: none;
+/* Desktop only: on mobile the input collapses to its icon. */
+@media (min-width: 997px) {
+	[class*="navbarSearchContainer"]:has(input):not(:has(.DocSearch-Button)) .jt-search-kbd {
+		position: absolute;
+		top: 50%;
+		right: 10px;
+		display: inline-flex;
+		align-items: center;
+		height: 20px;
+		padding: 0 6px;
+		transform: translateY(-50%);
+		border: 1px solid var(--jt-border2);
+		border-radius: 5px;
+		background: var(--jt-surface);
+		font-family: "Geist Mono", var(--ifm-font-family-monospace);
+		font-size: 11px;
+		color: var(--jt-muted);
+		pointer-events: none;
+	}
 }
 [class*="navbarSearchContainer"]:has(input:focus) .jt-search-kbd {
 	visibility: hidden;
 }
 @media (max-width: 996px) {
 	.jt-version-chip {
-		display: none;
-	}
-	[class*="navbarSearchContainer"] .jt-search-kbd.jt-search-kbd {
 		display: none;
 	}
 }
