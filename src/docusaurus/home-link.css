@@ -92,8 +92,11 @@
 	.navbar__items.theme-layout-navbar-left {
 		margin-right: 68px;
 	}
-	.navbar__brand {
+	/* Infima's 16px after the title is empty space here, and the title needs it (#249).
+	   Scoped to the navbar row, so the drawer header keeps its spacing. */
+	.navbar__items .navbar__brand {
 		min-width: 0;
+		margin-right: 0;
 	}
 	.navbar__title {
 		overflow: hidden;
