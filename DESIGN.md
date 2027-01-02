@@ -412,6 +412,8 @@ keeps the family mark (lucide line glyph) and the footer keeps that line.
    Prism theme sets: `vsLight`'s green is about 4:1 on a highlighted line, below
    AA. Numbers, variables and diff insertions are `#046c47` for the same reason
    (`vsLight`'s `#098658` is 4.24:1 on the code background).
+   Attribute names are `#b80000`, class names `#1d6077` and builtins `#005a9c`,
+   so each holds 4.5:1 on a highlighted line too.
 5. **Next-step cards.** The closing "Next: …" sentence becomes a two-column
    `NextSteps` grid of link cards: accent icon, 15px/650 title ending in `→`,
    13.5px muted line. The border turns `--jt-accent-border` on hover. The doc
